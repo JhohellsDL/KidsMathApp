@@ -2,6 +2,7 @@ import React from 'react';
 import {
   TouchableOpacity,
   Text,
+  View,
   StyleSheet,
   ViewStyle,
 } from 'react-native';
@@ -11,16 +12,18 @@ interface ButtonBigProps {
   onPress: () => void;
   backgroundColor?: string;
   textColor?: string;
+  icon?: React.ReactNode;
   style?: ViewStyle;
 }
 
-export const ButtonBig: React.FC<ButtonBigProps> = ({
+export const ButtonBig = ({
   title,
   onPress,
   backgroundColor = '#16A34A',
   textColor = '#FFFFFF',
+  icon,
   style,
-}) => {
+}: ButtonBigProps) => {
   return (
     <TouchableOpacity
       style={[
@@ -31,8 +34,13 @@ export const ButtonBig: React.FC<ButtonBigProps> = ({
         style,
       ]}
       onPress={onPress}
-      activeOpacity={0.85}>
-      <Text style={[styles.text, { color: textColor }]}>{title}</Text>
+      activeOpacity={0.85}
+      accessibilityRole="button"
+      accessibilityLabel={title}>
+      <View style={styles.content}>
+        {icon}
+        <Text style={[styles.text, { color: textColor }]}>{title}</Text>
+      </View>
     </TouchableOpacity>
   );
 };
@@ -50,11 +58,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 5,
     borderBottomColor: 'rgba(0, 0, 0, 0.22)',
   },
+  content: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
   text: {
     fontSize: 20,
     fontWeight: '800',
     letterSpacing: -0.3,
   },
 });
-
-

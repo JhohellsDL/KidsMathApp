@@ -1,13 +1,11 @@
 import React from 'react';
-import {NavigationContainer} from '@react-navigation/native';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {
-  SplashScreen,
-  HomeScreen,
-  GameScreen,
-  ResultScreen,
-  ProgressScreen,
-} from '../screens';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { SplashScreen } from '../../features/splash';
+import { HomeScreen } from '../../features/home';
+import { GameScreen } from '../../features/game';
+import { ResultScreen } from '../../features/result';
+import { ProgressScreen } from '../../features/progress';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -19,7 +17,7 @@ export type RootStackParamList = {
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-export const AppNavigator: React.FC = () => {
+export const AppNavigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
@@ -37,4 +35,3 @@ export const AppNavigator: React.FC = () => {
     </NavigationContainer>
   );
 };
-

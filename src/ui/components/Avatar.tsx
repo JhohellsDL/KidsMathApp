@@ -1,14 +1,15 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Smile } from 'lucide-react-native';
 
 interface AvatarProps {
   size?: number;
 }
 
-export const Avatar: React.FC<AvatarProps> = ({size = 80}) => {
+export const Avatar = ({ size = 80 }: AvatarProps) => {
   return (
-    <View style={[styles.container, {width: size, height: size}]}>
-      <Text style={[styles.emoji, {fontSize: size * 0.6}]}>🧒</Text>
+    <View style={[styles.container, { width: size, height: size }]}>
+      <Smile size={size * 0.56} color="#92400E" strokeWidth={2.2} />
     </View>
   );
 };
@@ -22,8 +23,4 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#FCD34D',
   },
-  emoji: {
-    textAlign: 'center',
-  },
 });
-

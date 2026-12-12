@@ -90,5 +90,17 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
   },
 }));
 
+jest.mock('lucide-react-native', () => {
+  return new Proxy(
+    {},
+    {
+      get: (_target, prop) => {
+        if (prop === '__esModule') return true;
+        return () => null;
+      },
+    },
+  );
+});
+
 
 
