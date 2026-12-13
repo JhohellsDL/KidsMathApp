@@ -1,6 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Star, BarChart3, Settings, Sparkles } from 'lucide-react-native';
+import {
+  Star,
+  BarChart3,
+  Settings,
+  Sparkles,
+  FileDown,
+} from 'lucide-react-native';
 import { Avatar } from '../../../../ui/components/Avatar';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
@@ -9,6 +15,7 @@ import { FONTS } from '../../../../ui/theme/typography';
 interface HomeHeaderProps {
   totalPoints: number;
   topInset: number;
+  onOpenWorksheet: () => void;
   onOpenProgress: () => void;
   onOpenSettings: () => void;
 }
@@ -18,6 +25,7 @@ const ACTION_HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 };
 export const HomeHeader = ({
   totalPoints,
   topInset,
+  onOpenWorksheet,
   onOpenProgress,
   onOpenSettings,
 }: HomeHeaderProps) => {
@@ -50,6 +58,16 @@ export const HomeHeader = ({
         </View>
 
         <View style={styles.headerActions}>
+          <TouchableOpacity
+            style={styles.glassButton}
+            onPress={onOpenWorksheet}
+            activeOpacity={0.75}
+            hitSlop={ACTION_HIT_SLOP}
+            accessibilityRole="button"
+            accessibilityLabel="Generar ficha en PDF">
+            <FileDown size={18} color={COLORS.card} strokeWidth={2.3} />
+          </TouchableOpacity>
+
           <TouchableOpacity
             style={styles.glassButton}
             onPress={onOpenProgress}

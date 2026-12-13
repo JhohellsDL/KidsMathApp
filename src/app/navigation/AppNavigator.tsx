@@ -6,6 +6,7 @@ import { HomeScreen } from '../../features/home';
 import { GameScreen } from '../../features/game';
 import { ResultScreen } from '../../features/result';
 import { ProgressScreen } from '../../features/progress';
+import { WorksheetScreen } from '../../features/worksheet';
 
 export type RootStackParamList = {
   Splash: undefined;
@@ -13,6 +14,7 @@ export type RootStackParamList = {
   Game: undefined;
   Result: undefined;
   Progress: undefined;
+  Worksheet: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -31,6 +33,7 @@ export const AppNavigator = () => {
         <Stack.Screen name="Game" component={GameScreen} />
         <Stack.Screen name="Result" component={ResultScreen} />
         <Stack.Screen name="Progress" component={ProgressScreen} />
+        <Stack.Screen name="Worksheet" component={WorksheetScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

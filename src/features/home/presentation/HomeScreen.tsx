@@ -39,6 +39,7 @@ export const HomeScreen = ({ navigation }: Props) => {
       <HomeHeader
         totalPoints={totalPoints}
         topInset={insets.top}
+        onOpenWorksheet={() => navigation.navigate('Worksheet')}
         onOpenProgress={() => navigation.navigate('Progress')}
         onOpenSettings={() => setIsSettingsVisible(true)}
       />
