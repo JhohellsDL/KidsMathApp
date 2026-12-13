@@ -36,8 +36,9 @@ Opciones:
   --aab <ruta>              Ruta al .aab (por defecto: ${DEFAULT_AAB})
   --package <id>            applicationId (por defecto se lee de android/app/build.gradle)
   --track <pista>           internal | alpha | beta | production (por defecto: internal)
-  --draft                   Sube la versión en estado "draft" (necesario si la app es borrador en Play)
-  --release-name <nombre>   Nombre visible del lanzamiento en Play Console
+  --draft                         Sube la versión en estado "draft" (necesario si la app es borrador en Play)
+  --changes-not-sent-for-review   No envía los cambios a revisión automáticamente al hacer commit
+  --release-name <nombre>         Nombre visible del lanzamiento en Play Console
   --service-account <ruta>  Ruta al JSON de cuenta de servicio (o usa env PLAY_SERVICE_ACCOUNT_JSON)
   --dry-run                 Valida archivo .aab y credenciales sin llamar a Google Play API
   -h, --help                Muestra esta ayuda
@@ -50,6 +51,7 @@ function parseArgs(argv) {
     packageName: '',
     track: 'internal',
     draft: false,
+    changesNotSentForReview: false,
     releaseName: '',
     serviceAccount: '',
     dryRun: false,
@@ -68,6 +70,8 @@ function parseArgs(argv) {
       opts.track = argv[++i] ?? '';
     } else if (arg === '--draft') {
       opts.draft = true;
+    } else if (arg === '--changes-not-sent-for-review') {
+      opts.changesNotSentForReview = true;
     } else if (arg === '--release-name') {
       opts.releaseName = argv[++i] ?? '';
     } else if (arg === '--service-account') {
@@ -287,18 +291,34 @@ async function main() {
     'updateTrack',
   );
 
-  await apiRequest(
-    `${baseUrl}/edits/${encodeURIComponent(editId)}:commit`,
-    {
-      method: 'POST',
-      headers: authHeaders,
-    },
-    'commitEdit',
-  );
+  const commitUrl = `${baseUrl}/edits/${encodeURIComponent(editId)}:commit`;
+  const commitUrlNoReview = `${commitUrl}?changesNotSentForReview=true`;
 
-  console.log(
-    `[play-upload] ¡Listo! versionCode ${versionCode} publicado en el track "${opts.track}" (${releaseStatus}).`,
-  );
+  if (opts.changesNotSentForReview) {
+    await apiRequest(commitUrlNoReview, { method: 'POST', headers: authHeaders }, 'commitEdit');
+    console.log(
+      `[play-upload] ¡Listo! versionCode ${versionCode} subido al track "${opts.track}" (${releaseStatus}, changesNotSentForReview=true). Envíalo a revisión desde Google Play Console → Resumen de publicación.`,
+    );
+  } else {
+    try {
+      await apiRequest(commitUrl, { method: 'POST', headers: authHeaders }, 'commitEdit');
+      console.log(
+        `[play-upload] ¡Listo! versionCode ${versionCode} publicado en el track "${opts.track}" (${releaseStatus}).`,
+      );
+    } catch (error) {
+      if (error.message.includes('changesNotSentForReview')) {
+        console.log(
+          '[play-upload] Play Console requiere revisión manual (política pendiente o publicación gestionada). Reintentando commit con changesNotSentForReview=true...',
+        );
+        await apiRequest(commitUrlNoReview, { method: 'POST', headers: authHeaders }, 'commitEdit');
+        console.log(
+          `[play-upload] ¡Listo! versionCode ${versionCode} subido al track "${opts.track}" (${releaseStatus}, changesNotSentForReview=true). Envíalo a revisión desde Google Play Console → Resumen de publicación.`,
+        );
+      } else {
+        throw error;
+      }
+    }
+  }
 }
 
 main().catch(error => {
