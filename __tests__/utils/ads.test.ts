@@ -1,27 +1,28 @@
-import { getBannerId, getRewardedId, childSafeAdOptions, initializeAds } from '../../src/utils/ads';
-import mobileAds, { MaxAdContentRating, TestIds } from 'react-native-google-mobile-ads';
+import {
+  AdConfig,
+  getBannerId,
+  getRewardedId,
+  childSafeAdOptions,
+  initializeAds,
+} from '../../src/utils/ads';
 
-describe('Ad Utilities & Configuration', () => {
-  it('should return valid test IDs in development mode', () => {
-    expect(getBannerId()).toBe(TestIds.BANNER);
-    expect(getRewardedId()).toBe(TestIds.REWARDED);
+describe('Ad Utilities & Configuration (Ads Disabled)', () => {
+  it('keeps banner and rewarded flags disabled', () => {
+    expect(AdConfig.SHOW_BANNER).toBe(false);
+    expect(AdConfig.SHOW_REWARDED).toBe(false);
   });
 
-  it('should enforce non-personalized child-safe options', () => {
+  it('returns empty ad unit IDs while ads are removed', () => {
+    expect(getBannerId()).toBe('');
+    expect(getRewardedId()).toBe('');
+  });
+
+  it('keeps child-safe non-personalized options defined', () => {
     expect(childSafeAdOptions.requestNonPersonalizedAdsOnly).toBe(true);
     expect(childSafeAdOptions.keywords).toContain('education');
   });
 
-  it('should call mobileAds setRequestConfiguration and initialize', async () => {
-    await initializeAds();
-
-    expect(mobileAds).toHaveBeenCalled();
-    const instance = mobileAds();
-    expect(instance.setRequestConfiguration).toHaveBeenCalledWith({
-      maxAdContentRating: MaxAdContentRating.G,
-      tagForChildDirectedTreatment: true,
-      tagForUnderAgeOfConsent: true,
-    });
-    expect(instance.initialize).toHaveBeenCalled();
+  it('resolves initializeAds as a safe no-op', async () => {
+    await expect(initializeAds()).resolves.toBeUndefined();
   });
 });
