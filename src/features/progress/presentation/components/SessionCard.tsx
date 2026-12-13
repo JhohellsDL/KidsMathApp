@@ -7,6 +7,7 @@ import {
   formatSessionDate,
 } from '../../../../domain/validators/progressCalculator';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 import { CATEGORY_META, DEFAULT_CATEGORY_META } from '../progressConstants';
 
 interface SessionCardProps {
@@ -120,11 +121,12 @@ const styles = StyleSheet.create({
   },
   sessionCategoryTitle: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   sessionDate: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     marginTop: 1,
   },
@@ -144,7 +146,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
   },
   statusCompletedText: {
     color: COLORS.successDark,
@@ -165,13 +167,13 @@ const styles = StyleSheet.create({
   },
   sessionStatLabel: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
     marginBottom: 2,
   },
   sessionStatVal: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   pointsVal: {

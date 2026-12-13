@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { SlidersHorizontal, Layers, Gauge } from 'lucide-react-native';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface QuickSettingsBarProps {
   difficultyLabel: string;
@@ -64,7 +65,6 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     paddingVertical: 14,
     paddingHorizontal: 16,
-    marginBottom: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
     ...SHADOWS.floating,
@@ -99,12 +99,12 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
   },
   value: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   divider: {
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
   },
   editText: {
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: FONTS.semiBold,
     color: COLORS.primary,
   },
 });

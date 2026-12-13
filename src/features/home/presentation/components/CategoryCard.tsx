@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Check, type LucideIcon } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 export interface CategoryItem {
   id: string;
@@ -117,20 +118,20 @@ const styles = StyleSheet.create({
   },
   exampleText: {
     fontSize: 11,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSubtle,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 15,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
-    marginBottom: 3,
+    marginBottom: 2,
     letterSpacing: -0.2,
   },
   subtitle: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     lineHeight: 16,
-    fontWeight: '500',
   },
 });

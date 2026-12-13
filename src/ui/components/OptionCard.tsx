@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { TouchableOpacity, Text, StyleSheet, Animated } from 'react-native';
 import { COLORS } from '../theme/colors';
+import { FONTS } from '../theme/typography';
 
 interface OptionCardProps {
   value: number | string;
@@ -144,13 +145,13 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   text: {
-    fontSize: 42,
-    fontWeight: '800',
+    fontSize: 40,
+    fontFamily: FONTS.bold,
     letterSpacing: -0.5,
   },
   symbolText: {
-    fontSize: 52,
-    fontWeight: '800',
+    fontSize: 50,
+    fontFamily: FONTS.bold,
   },
 });
 

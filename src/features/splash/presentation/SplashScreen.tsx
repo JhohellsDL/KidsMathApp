@@ -5,6 +5,7 @@ import { Calculator, Sparkles } from 'lucide-react-native';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { GradientBox } from '../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS } from '../../../ui/theme/colors';
+import { FONTS } from '../../../ui/theme/typography';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 
@@ -150,20 +151,20 @@ const styles = StyleSheet.create({
   },
   pillText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.card,
   },
   title: {
-    fontSize: 44,
-    fontWeight: '900',
+    fontSize: 42,
+    fontFamily: FONTS.bold,
     color: COLORS.card,
     textAlign: 'center',
     letterSpacing: -0.8,
     marginBottom: 6,
   },
   subtitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 17,
+    fontFamily: FONTS.medium,
     color: 'rgba(255, 255, 255, 0.88)',
     textAlign: 'center',
   },
@@ -176,7 +177,7 @@ const styles = StyleSheet.create({
   },
   loaderLabel: {
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: FONTS.medium,
     color: 'rgba(255, 255, 255, 0.85)',
     marginBottom: 10,
   },

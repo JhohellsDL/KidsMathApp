@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Pencil, HelpCircle } from 'lucide-react-native';
 import { COLORS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface VerticalOperationViewProps {
   operand1?: number;
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
   },
   tipText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: '#92400E',
   },
   board: {
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
   },
   columnLabel: {
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: '#94A3B8',
     letterSpacing: 2,
   },
@@ -120,13 +121,13 @@ const styles = StyleSheet.create({
   operator: {
     width: 32,
     fontSize: 32,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
     textAlign: 'center',
   },
   digits: {
-    fontSize: 36,
-    fontWeight: '800',
+    fontSize: 34,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     letterSpacing: 10,
     fontVariant: ['tabular-nums'],

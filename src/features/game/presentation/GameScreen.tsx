@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { OptionCard } from '../../../ui/components/OptionCard';
 import { COLORS, SHADOWS } from '../../../ui/theme/colors';
+import { FONTS } from '../../../ui/theme/typography';
 import { GameHeader } from './components/GameHeader';
 import { ComparisonArena } from './components/ComparisonArena';
 import { FeedbackBanner } from './components/FeedbackBanner';
@@ -54,9 +55,7 @@ export const GameScreen = ({ navigation }: Props) => {
   }
 
   const isComparison = currentExercise.category === 'comparacion';
-  const isVertical =
-    currentExercise.layout === 'vertical' ||
-    (currentExercise.operand1 !== undefined && currentExercise.operand1 >= 100);
+  const isVertical = currentExercise.layout === 'vertical';
   const usesSubtext =
     currentExercise.category === 'anterior_posterior' ||
     currentExercise.category === 'suma_incompleta' ||
@@ -201,7 +200,7 @@ const styles = StyleSheet.create({
   },
   questionText: {
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.primary,
     marginBottom: 14,
     textAlign: 'center',
@@ -211,8 +210,8 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   operationText: {
-    fontSize: 40,
-    fontWeight: '900',
+    fontSize: 38,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     textAlign: 'center',
     letterSpacing: -0.5,
@@ -239,6 +238,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
+    fontFamily: FONTS.medium,
     color: COLORS.danger,
     textAlign: 'center',
     marginTop: 100,

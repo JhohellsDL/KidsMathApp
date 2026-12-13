@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { COLORS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface ComparisonArenaProps {
   operand1?: number;
@@ -64,8 +65,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   numberText: {
-    fontSize: 36,
-    fontWeight: '800',
+    fontSize: 34,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   slot: {
@@ -90,8 +91,8 @@ const styles = StyleSheet.create({
     borderStyle: 'solid',
   },
   slotText: {
-    fontSize: 36,
-    fontWeight: '900',
+    fontSize: 34,
+    fontFamily: FONTS.bold,
     color: COLORS.primaryDark,
   },
   slotTextCorrect: {

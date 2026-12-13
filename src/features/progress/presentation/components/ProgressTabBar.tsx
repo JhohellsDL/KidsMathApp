@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { TrendingUp, Clock } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 export type ProgressTab = 'summary' | 'history';
 
@@ -115,12 +116,12 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textMuted,
   },
   tabTextActive: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.card,
   },
 });

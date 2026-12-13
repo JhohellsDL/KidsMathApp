@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Star, Award } from 'lucide-react-native';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface PointsCardProps {
   earnedPoints: number;
@@ -80,13 +81,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 14,
+    fontFamily: FONTS.medium,
     color: COLORS.textSecondary,
   },
   value: {
     fontSize: 18,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.success,
   },
   divider: {
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
   },
   totalValue: {
     fontSize: 18,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.primary,
   },
 });

@@ -10,6 +10,7 @@ import {
 import { Settings, Check } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 import { DifficultyLevel } from '../../../../domain/models/Progress';
 import {
   DIFFICULTY_CONFIG,
@@ -169,8 +170,8 @@ const styles = StyleSheet.create({
     ...SHADOWS.floating,
   },
   title: {
-    fontSize: 21,
-    fontWeight: '900',
+    fontSize: 20,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 20,
     textAlign: 'center',
@@ -181,7 +182,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSecondary,
     marginBottom: 10,
   },
@@ -204,15 +205,16 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontSize: 13,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.textSubtle,
   },
   chipTextActive: {
     color: COLORS.card,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
   },
   helperText: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     marginTop: 8,
     textAlign: 'center',
@@ -233,6 +235,6 @@ const styles = StyleSheet.create({
   closeText: {
     color: COLORS.card,
     fontSize: 16,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
   },
 });

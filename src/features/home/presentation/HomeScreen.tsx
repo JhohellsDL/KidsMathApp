@@ -6,6 +6,7 @@ import { Play } from 'lucide-react-native';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { ButtonBig } from '../../../ui/components/ButtonBig';
 import { COLORS, GRADIENTS } from '../../../ui/theme/colors';
+import { FONTS } from '../../../ui/theme/typography';
 import { HomeHeader } from './components/HomeHeader';
 import { CategoryCard } from './components/CategoryCard';
 import { QuickSettingsBar } from './components/QuickSettingsBar';
@@ -42,22 +43,23 @@ export const HomeScreen = ({ navigation }: Props) => {
         onOpenSettings={() => setIsSettingsVisible(true)}
       />
 
-      <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={[
-          styles.scrollContent,
-          { paddingBottom: insets.bottom + 36 },
-        ]}
-        showsVerticalScrollIndicator={false}>
+      <View style={styles.quickSettingsWrapper}>
         <QuickSettingsBar
           difficultyLabel={difficultyLabel}
           exerciseCount={exerciseCount}
           onPressSettings={() => setIsSettingsVisible(true)}
         />
+      </View>
 
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Actividades</Text>
-          <Text style={styles.sectionHint}>6 modos disponibles</Text>
+          <Text style={styles.sectionHint}>
+            {CATEGORIES.length} modos disponibles
+          </Text>
         </View>
 
         <View style={styles.categoriesGrid}>
@@ -70,7 +72,13 @@ export const HomeScreen = ({ navigation }: Props) => {
             />
           ))}
         </View>
+      </ScrollView>
 
+      <View
+        style={[
+          styles.footer,
+          { paddingBottom: Math.max(insets.bottom, 16) + 8 },
+        ]}>
         <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
           <ButtonBig
             title="¡EMPEZAR AHORA!"
@@ -79,7 +87,7 @@ export const HomeScreen = ({ navigation }: Props) => {
             gradientColors={GRADIENTS.ctaMint}
           />
         </Animated.View>
-      </ScrollView>
+      </View>
 
       <SettingsModal
         visible={isSettingsVisible}
@@ -98,13 +106,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+  quickSettingsWrapper: {
+    paddingHorizontal: 20,
+    marginTop: -22,
+    marginBottom: 8,
+    zIndex: 2,
+  },
   scroll: {
     flex: 1,
-    marginTop: -22,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 2,
+    paddingTop: 10,
+    paddingBottom: 20,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -114,13 +128,13 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     letterSpacing: -0.3,
   },
   sectionHint: {
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
   },
   categoriesGrid: {
@@ -128,6 +142,12 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     rowGap: 14,
-    marginBottom: 24,
+  },
+  footer: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    backgroundColor: COLORS.background,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
   },
 });

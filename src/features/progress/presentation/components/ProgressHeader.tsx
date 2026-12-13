@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { ArrowLeft, BarChart3, Trash2 } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface ProgressHeaderProps {
   topInset: number;
@@ -81,8 +82,8 @@ const styles = StyleSheet.create({
     gap: 7,
   },
   headerTitle: {
-    fontSize: 19,
-    fontWeight: '900',
+    fontSize: 18,
+    fontFamily: FONTS.bold,
     color: COLORS.card,
     letterSpacing: -0.3,
   },

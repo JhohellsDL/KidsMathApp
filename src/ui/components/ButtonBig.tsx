@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { GradientBox } from './GradientBox';
 import { GRADIENTS, SHADOWS } from '../theme/colors';
+import { FONTS } from '../theme/typography';
 
 interface ButtonBigProps {
   title: string;
@@ -78,8 +79,8 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   text: {
-    fontSize: 19,
-    fontWeight: '800',
+    fontSize: 18,
+    fontFamily: FONTS.bold,
     letterSpacing: -0.2,
   },
 });

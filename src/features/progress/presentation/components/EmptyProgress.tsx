@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { BookOpen, Play } from 'lucide-react-native';
 import { COLORS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface EmptyProgressProps {
   onStartPractice: () => void;
@@ -48,12 +49,13 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 18,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 6,
   },
   emptySubtitle: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     textAlign: 'center',
     lineHeight: 18,
@@ -75,6 +77,6 @@ const styles = StyleSheet.create({
   startBtnText: {
     color: COLORS.card,
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
   },
 });

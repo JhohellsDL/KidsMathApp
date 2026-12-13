@@ -68,6 +68,29 @@ describe('GenerateExercisesUseCase', () => {
     });
   });
 
+  it('should generate multiplicacion exercises when requested', () => {
+    const exercises = useCase.execute(6, 1, 10, 'multiplicacion');
+
+    expect(exercises).toHaveLength(6);
+    exercises.forEach((ex) => {
+      expect(ex.category).toBe('multiplicacion');
+      expect(ex.options).toHaveLength(4);
+      expect(ex.options).toContain(ex.correctAnswer);
+    });
+  });
+
+  it('should generate exact division exercises when requested', () => {
+    const exercises = useCase.execute(6, 1, 10, 'division');
+
+    expect(exercises).toHaveLength(6);
+    exercises.forEach((ex) => {
+      expect(ex.category).toBe('division');
+      expect(ex.operand1! % ex.operand2!).toBe(0);
+      expect(ex.options).toHaveLength(4);
+      expect(ex.options).toContain(ex.correctAnswer);
+    });
+  });
+
   it('should support executeHybrid combining static and generated exercises', () => {
     const staticExercises = [
       {

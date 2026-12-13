@@ -5,10 +5,12 @@ import { ComparisonGenerator } from '../generators/ComparisonGenerator';
 import { BeforeAfterGenerator } from '../generators/BeforeAfterGenerator';
 import { MissingAdditionGenerator } from '../generators/MissingAdditionGenerator';
 import { MissingSubtractionGenerator } from '../generators/MissingSubtractionGenerator';
+import { MultiplicationGenerator } from '../generators/MultiplicationGenerator';
+import { DivisionGenerator } from '../generators/DivisionGenerator';
 
 /**
  * Caso de uso central para generación de ejercicios matemáticos.
- * Soporta Sumas, Restas, Comparaciones, Anterior/Posterior y Operaciones Incompletas.
+ * Soporta Sumas, Restas, Multiplicaciones, Divisiones, Comparaciones, Anterior/Posterior y Operaciones Incompletas.
  */
 export class GenerateExercisesUseCase {
   private additionGenerator = new AdditionGenerator();
@@ -17,6 +19,8 @@ export class GenerateExercisesUseCase {
   private beforeAfterGenerator = new BeforeAfterGenerator();
   private missingAdditionGenerator = new MissingAdditionGenerator();
   private missingSubtractionGenerator = new MissingSubtractionGenerator();
+  private multiplicationGenerator = new MultiplicationGenerator();
+  private divisionGenerator = new DivisionGenerator();
 
   /**
    * Genera ejercicios según la categoría y rangos configurados.
@@ -41,6 +45,10 @@ export class GenerateExercisesUseCase {
         return this.missingAdditionGenerator.generate(config);
       case 'resta_incompleta':
         return this.missingSubtractionGenerator.generate(config);
+      case 'multiplicacion':
+        return this.multiplicationGenerator.generate(config);
+      case 'division':
+        return this.divisionGenerator.generate(config);
       case 'suma':
       default:
         return this.additionGenerator.generate(config);

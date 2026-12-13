@@ -10,6 +10,7 @@ import {
 import { Home, Rocket } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface ExitConfirmModalProps {
   visible: boolean;
@@ -115,14 +116,15 @@ const styles = StyleSheet.create({
     ...SHADOWS.floating,
   },
   title: {
-    fontSize: 22,
-    fontWeight: '900',
+    fontSize: 21,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   message: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     textAlign: 'center',
     lineHeight: 20,
@@ -149,8 +151,8 @@ const styles = StyleSheet.create({
   },
   continueText: {
     color: COLORS.card,
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 15,
+    fontFamily: FONTS.bold,
   },
   exitButton: {
     backgroundColor: COLORS.surfaceMuted,
@@ -158,6 +160,6 @@ const styles = StyleSheet.create({
   exitText: {
     color: COLORS.textSubtle,
     fontSize: 15,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
   },
 });

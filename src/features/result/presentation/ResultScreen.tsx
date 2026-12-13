@@ -8,6 +8,7 @@ import { ButtonBig } from '../../../ui/components/ButtonBig';
 import { AdBanner } from '../../../ui/components/AdBanner';
 import { GradientBox } from '../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS, SHADOWS } from '../../../ui/theme/colors';
+import { FONTS } from '../../../ui/theme/typography';
 import { StatsOverview } from './components/StatsOverview';
 import { PointsCard } from './components/PointsCard';
 import { useResultScreen } from './hooks/useResultScreen';
@@ -157,7 +158,7 @@ const styles = StyleSheet.create({
   },
   categoryBadgeText: {
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.card,
     textTransform: 'uppercase',
     letterSpacing: 0.6,
@@ -177,8 +178,8 @@ const styles = StyleSheet.create({
     ...SHADOWS.floating,
   },
   title: {
-    fontSize: 27,
-    fontWeight: '900',
+    fontSize: 26,
+    fontFamily: FONTS.bold,
     color: COLORS.card,
     textAlign: 'center',
     letterSpacing: -0.5,
@@ -199,10 +200,10 @@ const styles = StyleSheet.create({
   },
   motivationalText: {
     fontSize: 14,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     textAlign: 'center',
     lineHeight: 20,
-    fontWeight: '500',
   },
   rewardButtonContainer: {
     alignItems: 'center',
@@ -211,9 +212,9 @@ const styles = StyleSheet.create({
   },
   optionalAdText: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
     marginBottom: 6,
-    fontWeight: '600',
   },
   buttonContainer: {
     alignItems: 'center',

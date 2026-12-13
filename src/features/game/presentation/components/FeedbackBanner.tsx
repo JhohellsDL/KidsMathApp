@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { PartyPopper, Lightbulb } from 'lucide-react-native';
 import { COLORS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface FeedbackBannerProps {
   isCorrect: boolean;
@@ -99,14 +100,14 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   explanation: {
     fontSize: 13,
+    fontFamily: FONTS.medium,
     color: COLORS.textSubtle,
     marginTop: 2,
-    fontWeight: '600',
     lineHeight: 18,
   },
 });

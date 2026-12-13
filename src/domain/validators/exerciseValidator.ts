@@ -22,6 +22,10 @@ export const validateExerciseAnswer = (
     defaultExplanation = `${exercise.operand1} + ${exercise.operand2} = ${exercise.correctAnswer}`;
   } else if (exercise.category === 'resta' && exercise.operand1 !== undefined && exercise.operand2 !== undefined) {
     defaultExplanation = `${exercise.operand1} − ${exercise.operand2} = ${exercise.correctAnswer}`;
+  } else if (exercise.category === 'multiplicacion' && exercise.operand1 !== undefined && exercise.operand2 !== undefined) {
+    defaultExplanation = `${exercise.operand1} × ${exercise.operand2} = ${exercise.correctAnswer}`;
+  } else if (exercise.category === 'division' && exercise.operand1 !== undefined && exercise.operand2 !== undefined) {
+    defaultExplanation = `${exercise.operand1} ÷ ${exercise.operand2} = ${exercise.correctAnswer}`;
   } else {
     defaultExplanation = `La respuesta correcta es ${exercise.correctAnswer}`;
   }

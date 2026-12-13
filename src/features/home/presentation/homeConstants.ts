@@ -1,6 +1,8 @@
 import {
   Plus,
   Minus,
+  X,
+  Divide,
   Scale,
   ArrowLeftRight,
   Puzzle,
@@ -80,6 +82,24 @@ export const CATEGORIES: CategoryConfig[] = [
     icon: Minus,
     color: '#F43F5E',
     gradient: ['#FB7185', '#E11D48'],
+  },
+  {
+    id: 'multiplicacion',
+    title: 'Multiplicar',
+    subtitle: 'Practica las tablas',
+    badge: '3 × 4',
+    icon: X,
+    color: '#0284C7',
+    gradient: ['#22D3EE', '#0284C7'],
+  },
+  {
+    id: 'division',
+    title: 'Dividir',
+    subtitle: 'Divisiones exactas',
+    badge: '8 ÷ 2',
+    icon: Divide,
+    color: '#0D9488',
+    gradient: ['#2DD4BF', '#0D9488'],
   },
   {
     id: 'comparacion',

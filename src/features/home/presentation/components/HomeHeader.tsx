@@ -4,6 +4,7 @@ import { Star, BarChart3, Settings, Sparkles } from 'lucide-react-native';
 import { Avatar } from '../../../../ui/components/Avatar';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface HomeHeaderProps {
   totalPoints: number;
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
   },
   pointsText: {
     fontSize: 14,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.card,
   },
   headerActions: {
@@ -173,18 +174,18 @@ const styles = StyleSheet.create({
   },
   greetingPillText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: COLORS.card,
   },
   title: {
-    fontSize: 25,
-    fontWeight: '900',
+    fontSize: 24,
+    fontFamily: FONTS.bold,
     color: COLORS.card,
     letterSpacing: -0.5,
   },
   subtitle: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: 'rgba(255, 255, 255, 0.85)',
+    fontSize: 13,
+    fontFamily: FONTS.regular,
+    color: 'rgba(255, 255, 255, 0.88)',
   },
 });

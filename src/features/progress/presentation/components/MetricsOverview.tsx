@@ -5,6 +5,7 @@ import { ProgressSummary } from '../../../../domain/models/Progress';
 import { ExerciseCategory } from '../../../../domain/models/Exercise';
 import { formatDurationFriendly } from '../../../../domain/validators/progressCalculator';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 import { CATEGORY_META, DEFAULT_CATEGORY_META } from '../progressConstants';
 
 interface MetricsOverviewProps {
@@ -165,16 +166,16 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   bannerTitle: {
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 15,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   bannerSubtitle: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     marginTop: 2,
     lineHeight: 18,
-    fontWeight: '500',
   },
   metricsGrid: {
     flexDirection: 'row',
@@ -214,19 +215,19 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accentLight,
   },
   metricVal: {
-    fontSize: 20,
-    fontWeight: '900',
+    fontSize: 19,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   metricLabel: {
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
     marginTop: 2,
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
     marginBottom: 12,
     letterSpacing: -0.2,
@@ -259,11 +260,12 @@ const styles = StyleSheet.create({
   },
   catTitle: {
     fontSize: 15,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   catSubtitle: {
     fontSize: 12,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
     marginTop: 2,
   },
@@ -275,7 +277,7 @@ const styles = StyleSheet.create({
   },
   catAccuracyText: {
     fontSize: 12,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.successDark,
   },
   emptyCard: {
@@ -288,6 +290,7 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 13,
+    fontFamily: FONTS.regular,
     color: COLORS.textMuted,
   },
 });

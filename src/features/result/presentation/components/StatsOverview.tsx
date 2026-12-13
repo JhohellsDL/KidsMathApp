@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { CheckCircle2, ClipboardList, Target } from 'lucide-react-native';
 import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface StatsOverviewProps {
   correctAnswers: number;
@@ -80,14 +81,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.warningLight,
   },
   value: {
-    fontSize: 22,
-    fontWeight: '900',
+    fontSize: 21,
+    fontFamily: FONTS.bold,
     color: COLORS.text,
   },
   label: {
     fontSize: 12,
+    fontFamily: FONTS.medium,
     color: COLORS.textMuted,
     marginTop: 2,
-    fontWeight: '600',
   },
 });

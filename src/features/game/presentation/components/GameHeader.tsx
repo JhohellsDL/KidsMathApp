@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native
 import { X, Star, CheckCircle2 } from 'lucide-react-native';
 import { GradientBox } from '../../../../ui/components/GradientBox';
 import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
+import { FONTS } from '../../../../ui/theme/typography';
 
 interface GameHeaderProps {
   progress: number;
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
   },
   counterText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontFamily: FONTS.semiBold,
     color: 'rgba(255, 255, 255, 0.9)',
     textAlign: 'right',
   },
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 13,
-    fontWeight: '800',
+    fontFamily: FONTS.bold,
     color: COLORS.card,
   },
 });
