@@ -4,16 +4,16 @@
 
 ## 2026-12-13 — Subida automática a Play Console (`internal`) + CI/CD en GitHub Actions
 - **Cambios realizados**:
-  - Creado `scripts/upload-play-console.mjs` (Node 20+ sin dependencias externas, JWT RS256 + `fetch` contra Google Play Android Developer API v3) con soporte para `--aab`, `--track`, `--draft`, `--release-name`, `--service-account` y `--dry-run`.
+  - Creado `scripts/upload-play-console.mjs` (Node 20+ sin dependencias externas, JWT RS256 + `fetch` contra Google Play Android Developer API v3) con soporte para `--aab`, `--track`, `--draft`, `--changes-not-sent-for-review` (más reintento automático cuando Play Console requiere revisión manual), `--release-name`, `--service-account` y `--dry-run`.
   - Actualizado `scripts/build-android.sh` con flags `--upload`, `--track` y `--draft` para modo `aab` y validación temprana de `PLAY_SERVICE_ACCOUNT_JSON`.
   - Creado `.github/workflows/android-release.yml` (Opción A): en cada push/merge a `main` corre `tsc` + `jest`; si el tag `v<versionName>` no existe aún (o si se ejecuta manualmente con `workflow_dispatch`), compila `bundleRelease`, sube a Play Console (`internal`), crea el tag y publica el GitHub Release con el `.aab`.
   - Protegido `play-service-account.json` y `*-service-account*.json` en `.gitignore` y creada la guía `GUIA_CI_PLAY_CONSOLE.md`.
 - **Comprobaciones**:
   - `bash -n scripts/build-android.sh`: OK.
   - `node --check scripts/upload-play-console.mjs` y `--help`: OK.
-  - Prueba real de subida contra Google Play Console y ejecución de GitHub Actions: pendiente de que el usuario configure el Service Account JSON y los 5 secrets en GitHub.
+  - Ejecución real en GitHub Actions (`4cf99e9`): OK — compiló AAB firmado `v3.0.0 (versionCode 10)`, subió a Play Console (`internal`) y creó el Release/tag en GitHub.
 - **Siguiente paso**:
-  - Seguir `GUIA_CI_PLAY_CONSOLE.md` para crear la cuenta de servicio y cargar los 5 secrets en GitHub, incrementar `versionCode`/`versionName` en `android/app/build.gradle` y hacer push a `main`.
+  - En Google Play Console, actualizar *Contenido de la app → Anuncios → No* y enviar los cambios a revisión desde *Resumen de publicación* / promover a producción cuando pase pruebas internas.
 
 ## 2026-12-13 — Retiro completo del SDK de AdMob para publicación libre de anuncios (Política de Familias)
 - **Cambios realizados**:
