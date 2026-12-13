@@ -68,3 +68,7 @@ yarn-error.log
 .env
 .env.*.local
 
+# Google Play Console service account credentials
+play-service-account.json
+*-service-account*.json
+

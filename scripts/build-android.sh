@@ -24,6 +24,9 @@ Opciones:
   --skip-checks    Omite verificación de TypeScript (tsc) y tests (jest).
   --install        Solo en modo apk: instala el APK en el dispositivo conectado vía adb.
   --device <id>    Solo con --install: ID de dispositivo adb (equivalente a adb -s <id>).
+  --upload         Solo en modo aab: sube el AAB a Google Play Console (track 'internal' por defecto).
+  --track <pista>  Solo con --upload: pista de Play Console (internal|alpha|beta|production).
+  --draft          Solo con --upload: publica la versión en estado borrador (draft).
   -h, --help       Muestra esta ayuda.
 
 Ejemplos:
@@ -31,6 +34,7 @@ Ejemplos:
   pnpm run android:apk --arm64 --install --device R5CX5016XWE
   pnpm run android:apk --release --arm64
   pnpm run android:aab --clean
+  pnpm run android:aab --clean --upload
 EOF
 }
 
@@ -62,6 +66,9 @@ APK_RELEASE=0
 SKIP_CHECKS=0
 DO_INSTALL=0
 DEVICE_ID=""
+DO_UPLOAD=0
+PLAY_TRACK="internal"
+UPLOAD_DRAFT=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -87,6 +94,20 @@ while [ $# -gt 0 ]; do
       fi
       DEVICE_ID="$2"
       shift
+      ;;
+    --upload)
+      DO_UPLOAD=1
+      ;;
+    --track)
+      if [ $# -lt 2 ] || [ -z "${2:-}" ]; then
+        echo "[build-android] ERROR: '--track' requiere una pista (internal|alpha|beta|production)." >&2
+        exit 1
+      fi
+      PLAY_TRACK="$2"
+      shift
+      ;;
+    --draft)
+      UPLOAD_DRAFT=1
       ;;
     -h|--help)
       usage
@@ -178,6 +199,34 @@ validate_release_signing() {
 # Validación de firma solo para AAB o APK --release
 if [ "$MODE" = "aab" ] || [ "$APK_RELEASE" -eq 1 ]; then
   validate_release_signing
+fi
+
+# Validación previa de credenciales de Play Console si se solicitó --upload
+PLAY_CREDENTIAL=""
+if [ "$DO_UPLOAD" -eq 1 ]; then
+  if [ "$MODE" != "aab" ]; then
+    echo "[build-android] ERROR: --upload solo aplica al modo 'aab'." >&2
+    exit 1
+  fi
+
+  case "$PLAY_TRACK" in
+    internal|alpha|beta|production) ;;
+    *)
+      echo "[build-android] ERROR: Track inválido '$PLAY_TRACK'. Usa internal, alpha, beta o production." >&2
+      exit 1
+      ;;
+  esac
+
+  PLAY_CREDENTIAL="${PLAY_SERVICE_ACCOUNT_JSON:-$(read_prop "PLAY_SERVICE_ACCOUNT_JSON")}"
+  if [ -z "$PLAY_CREDENTIAL" ]; then
+    echo "[build-android] ERROR: Falta PLAY_SERVICE_ACCOUNT_JSON en variables de entorno, .env o android/local.properties." >&2
+    exit 1
+  fi
+  if [[ "$PLAY_CREDENTIAL" != \{* ]] && [ ! -f "$PLAY_CREDENTIAL" ]; then
+    echo "[build-android] ERROR: No se encontró el JSON de cuenta de servicio en: $PLAY_CREDENTIAL" >&2
+    exit 1
+  fi
+  echo "[build-android] Credenciales de Google Play validadas (track: $PLAY_TRACK)."
 fi
 
 # Validaciones previas de código
@@ -283,4 +332,18 @@ if [ "$MODE" = "apk" ] && [ "$DO_INSTALL" -eq 1 ]; then
     adb install -r "$OUTPUT_FILE"
   fi
   echo "[build-android] Instalación finalizada."
+fi
+
+if [ "$MODE" = "aab" ] && [ "$DO_UPLOAD" -eq 1 ]; then
+  echo ""
+  echo "[build-android] Subiendo AAB a Google Play Console (track: $PLAY_TRACK)..."
+  UPLOAD_ARGS=(
+    "scripts/upload-play-console.mjs"
+    "--aab" "$OUTPUT_FILE"
+    "--track" "$PLAY_TRACK"
+  )
+  if [ "$UPLOAD_DRAFT" -eq 1 ]; then
+    UPLOAD_ARGS+=("--draft")
+  fi
+  PLAY_SERVICE_ACCOUNT_JSON="$PLAY_CREDENTIAL" node "${UPLOAD_ARGS[@]}"
 fi

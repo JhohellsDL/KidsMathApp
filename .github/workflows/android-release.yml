@@ -1,0 +1,216 @@
+name: Android CI & Play Console Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      track:
+        description: 'Pista de Google Play Console'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+      draft:
+        description: 'Subir en estado borrador (draft)'
+        required: false
+        default: false
+        type: boolean
+      skip_upload:
+        description: 'Solo compilar AAB sin subir a Play Console ni crear Release'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    name: TypeScript, Tests & Version Check
+    runs-on: ubuntu-latest
+    outputs:
+      version_name: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      tag_name: ${{ steps.version.outputs.tag_name }}
+      tag_exists: ${{ steps.version.outputs.tag_exists }}
+      should_release: ${{ steps.version.outputs.should_release }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Unit tests
+        run: pnpm test --watchAll=false --watchman=false
+
+      - name: Detect Android version and tag status
+        id: version
+        shell: bash
+        run: |
+          VERSION_NAME="$(grep -E 'versionName[[:space:]]+"[^"]+"' android/app/build.gradle | head -n 1 | sed -E 's/.*versionName[[:space:]]+"([^"]+)".*/\1/')"
+          VERSION_CODE="$(grep -E 'versionCode[[:space:]]+[0-9]+' android/app/build.gradle | head -n 1 | sed -E 's/.*versionCode[[:space:]]+([0-9]+).*/\1/')"
+
+          if [ -z "$VERSION_NAME" ] || [ -z "$VERSION_CODE" ]; then
+            echo "No se pudo leer versionName o versionCode desde android/app/build.gradle" >&2
+            exit 1
+          fi
+
+          TAG_NAME="v${VERSION_NAME}"
+          if git rev-parse -q --verify "refs/tags/${TAG_NAME}" >/dev/null; then
+            TAG_EXISTS="true"
+          else
+            TAG_EXISTS="false"
+          fi
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$TAG_EXISTS" = "false" ]; then
+            SHOULD_RELEASE="true"
+          else
+            SHOULD_RELEASE="false"
+          fi
+
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "tag_name=${TAG_NAME}" >> "$GITHUB_OUTPUT"
+          echo "tag_exists=${TAG_EXISTS}" >> "$GITHUB_OUTPUT"
+          echo "should_release=${SHOULD_RELEASE}" >> "$GITHUB_OUTPUT"
+
+          echo "Versión detectada: ${TAG_NAME} (versionCode ${VERSION_CODE}) | tag_exists=${TAG_EXISTS} | should_release=${SHOULD_RELEASE}"
+
+  release-android:
+    name: Build AAB, Upload to Play Console & Tag Release
+    needs: checks
+    if: needs.checks.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 17
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure Android signing from GitHub Secrets
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          MYAPP_UPLOAD_STORE_PASSWORD: ${{ secrets.MYAPP_UPLOAD_STORE_PASSWORD }}
+          MYAPP_UPLOAD_KEY_ALIAS: ${{ secrets.MYAPP_UPLOAD_KEY_ALIAS }}
+          MYAPP_UPLOAD_KEY_PASSWORD: ${{ secrets.MYAPP_UPLOAD_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$MYAPP_UPLOAD_STORE_PASSWORD" ] || [ -z "$MYAPP_UPLOAD_KEY_ALIAS" ] || [ -z "$MYAPP_UPLOAD_KEY_PASSWORD" ]; then
+            echo "ERROR: Faltan secrets de firma Android (ANDROID_KEYSTORE_BASE64, MYAPP_UPLOAD_STORE_PASSWORD, MYAPP_UPLOAD_KEY_ALIAS, MYAPP_UPLOAD_KEY_PASSWORD)." >&2
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+          {
+            echo "MYAPP_UPLOAD_STORE_FILE=release.keystore"
+            echo "MYAPP_UPLOAD_STORE_PASSWORD=${MYAPP_UPLOAD_STORE_PASSWORD}"
+            echo "MYAPP_UPLOAD_KEY_ALIAS=${MYAPP_UPLOAD_KEY_ALIAS}"
+            echo "MYAPP_UPLOAD_KEY_PASSWORD=${MYAPP_UPLOAD_KEY_PASSWORD}"
+          } > android/local.properties
+
+      - name: Build signed release AAB
+        working-directory: android
+        run: ./gradlew bundleRelease
+
+      - name: Upload AAB as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KidsMathApp-${{ needs.checks.outputs.tag_name }}-b${{ needs.checks.outputs.version_code }}-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 14
+
+      - name: Upload AAB to Google Play Console
+        if: ${{ inputs.skip_upload != true }}
+        shell: bash
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TRACK: ${{ inputs.track || 'internal' }}
+          IS_DRAFT: ${{ inputs.draft == true }}
+          RELEASE_NAME: ${{ needs.checks.outputs.tag_name }} (${{ needs.checks.outputs.version_code }})
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "ERROR: Falta el secret PLAY_SERVICE_ACCOUNT_JSON en GitHub Actions." >&2
+            exit 1
+          fi
+
+          ARGS=(
+            "scripts/upload-play-console.mjs"
+            "--aab" "android/app/build/outputs/bundle/release/app-release.aab"
+            "--track" "$TRACK"
+            "--release-name" "$RELEASE_NAME"
+          )
+          if [ "$IS_DRAFT" = "true" ]; then
+            ARGS+=("--draft")
+          fi
+
+          node "${ARGS[@]}"
+
+      - name: Create Git Tag and GitHub Release
+        if: ${{ inputs.skip_upload != true && needs.checks.outputs.tag_exists != 'true' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ needs.checks.outputs.tag_name }}
+          VERSION_CODE: ${{ needs.checks.outputs.version_code }}
+          TRACK: ${{ inputs.track || 'internal' }}
+        run: |
+          gh release create "$TAG_NAME" \
+            "android/app/build/outputs/bundle/release/app-release.aab" \
+            --target "${{ github.sha }}" \
+            --title "KidsMathApp ${TAG_NAME} (build ${VERSION_CODE})" \
+            --notes "Lanzamiento automático subido a Google Play Console (track: \`${TRACK}\`, versionCode: \`${VERSION_CODE}\`)." \
+            --generate-notes
+
+      - name: Cleanup signing credentials
+        if: always()
+        run: rm -f android/app/release.keystore android/local.properties
