@@ -1,15 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, Animated } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Calculator } from 'lucide-react-native';
+import { Calculator, Sparkles } from 'lucide-react-native';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
-import { COLORS } from '../../../ui/theme/colors';
+import { GradientBox } from '../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS } from '../../../ui/theme/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
 
 export const SplashScreen = ({ navigation }: Props) => {
-  const scaleAnim = useRef(new Animated.Value(0)).current;
+  const scaleAnim = useRef(new Animated.Value(0.6)).current;
   const fadeAnim = useRef(new Animated.Value(0)).current;
+  const progressAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     Animated.parallel([
@@ -21,8 +23,13 @@ export const SplashScreen = ({ navigation }: Props) => {
       }),
       Animated.timing(fadeAnim, {
         toValue: 1,
-        duration: 1000,
+        duration: 850,
         useNativeDriver: true,
+      }),
+      Animated.timing(progressAnim, {
+        toValue: 1,
+        duration: 2200,
+        useNativeDriver: false,
       }),
     ]).start();
 
@@ -31,10 +38,18 @@ export const SplashScreen = ({ navigation }: Props) => {
     }, 2500);
 
     return () => clearTimeout(timer);
-  }, [navigation, scaleAnim, fadeAnim]);
+  }, [navigation, scaleAnim, fadeAnim, progressAnim]);
+
+  const progressWidth = progressAnim.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['8%', '100%'],
+  });
 
   return (
-    <View style={styles.container}>
+    <GradientBox colors={GRADIENTS.splash} style={styles.container}>
+      <View style={styles.decorCircleLarge} />
+      <View style={styles.decorCircleSmall} />
+
       <Animated.View
         style={[
           styles.content,
@@ -43,45 +58,141 @@ export const SplashScreen = ({ navigation }: Props) => {
             opacity: fadeAnim,
           },
         ]}>
-        <View style={styles.iconCircle}>
-          <Calculator size={72} color={COLORS.card} strokeWidth={2} />
+        <View style={styles.iconOuterRing}>
+          <View style={styles.iconCircle}>
+            <Calculator size={68} color={COLORS.card} strokeWidth={2} />
+          </View>
         </View>
+
+        <View style={styles.pillTag}>
+          <Sparkles size={14} color="#FDE68A" strokeWidth={2.4} />
+          <Text style={styles.pillText}>Matemáticas divertidas</Text>
+        </View>
+
         <Text style={styles.title}>KidsMath</Text>
-        <Text style={styles.subtitle}>¡Aprende jugando!</Text>
+        <Text style={styles.subtitle}>¡Aprende jugando cada día!</Text>
       </Animated.View>
-    </View>
+
+      <View style={styles.loaderArea}>
+        <Text style={styles.loaderLabel}>Preparando tus ejercicios...</Text>
+        <View style={styles.loaderTrack}>
+          <Animated.View
+            style={[styles.loaderFillWrapper, { width: progressWidth }]}>
+            <GradientBox
+              colors={GRADIENTS.ctaMint}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.loaderFill}
+            />
+          </Animated.View>
+        </View>
+      </View>
+    </GradientBox>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#42A5F5',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 32,
+  },
+  decorCircleLarge: {
+    position: 'absolute',
+    width: 300,
+    height: 300,
+    borderRadius: 150,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    top: -60,
+    right: -70,
+  },
+  decorCircleSmall: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    bottom: 90,
+    left: -80,
   },
   content: {
     alignItems: 'center',
   },
-  iconCircle: {
-    width: 132,
-    height: 132,
-    borderRadius: 66,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+  iconOuterRing: {
+    width: 156,
+    height: 156,
+    borderRadius: 78,
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 24,
   },
+  iconCircle: {
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+    borderWidth: 2,
+    borderColor: 'rgba(255, 255, 255, 0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pillTag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 20,
+    marginBottom: 14,
+  },
+  pillText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: COLORS.card,
+  },
   title: {
-    fontSize: 48,
-    fontWeight: 'bold',
+    fontSize: 44,
+    fontWeight: '900',
     color: COLORS.card,
     textAlign: 'center',
-    marginBottom: 10,
+    letterSpacing: -0.8,
+    marginBottom: 6,
   },
   subtitle: {
-    fontSize: 24,
-    color: COLORS.card,
+    fontSize: 18,
+    fontWeight: '600',
+    color: 'rgba(255, 255, 255, 0.88)',
     textAlign: 'center',
+  },
+  loaderArea: {
+    position: 'absolute',
+    bottom: 64,
+    left: 36,
+    right: 36,
+    alignItems: 'center',
+  },
+  loaderLabel: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: 'rgba(255, 255, 255, 0.85)',
+    marginBottom: 10,
+  },
+  loaderTrack: {
+    width: '100%',
+    height: 10,
+    borderRadius: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+    overflow: 'hidden',
+  },
+  loaderFillWrapper: {
+    height: '100%',
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  loaderFill: {
+    flex: 1,
   },
 });

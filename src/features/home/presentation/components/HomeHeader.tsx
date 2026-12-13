@@ -1,136 +1,190 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Star, BarChart3, Settings } from 'lucide-react-native';
+import { Star, BarChart3, Settings, Sparkles } from 'lucide-react-native';
 import { Avatar } from '../../../../ui/components/Avatar';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
 
 interface HomeHeaderProps {
   totalPoints: number;
+  topInset: number;
   onOpenProgress: () => void;
   onOpenSettings: () => void;
 }
 
-const PROGRESS_HIT_SLOP = { top: 6, bottom: 6, left: 6, right: 6 };
-const SETTINGS_HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 };
+const ACTION_HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 };
 
 export const HomeHeader = ({
   totalPoints,
+  topInset,
   onOpenProgress,
   onOpenSettings,
 }: HomeHeaderProps) => {
   return (
-    <View style={styles.header}>
-      <View style={styles.avatarRow}>
-        <View style={styles.avatarCircle}>
-          <Avatar size={48} />
+    <GradientBox
+      colors={GRADIENTS.hero}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={[styles.hero, { paddingTop: topInset + 14 }]}>
+      <View style={styles.decorOrbRight} />
+      <View style={styles.decorOrbLeft} />
+
+      <View style={styles.topBar}>
+        <View style={styles.avatarRow}>
+          <View style={styles.avatarRing}>
+            <Avatar size={46} />
+          </View>
+          <View
+            style={styles.pointsBadge}
+            accessible
+            accessibilityLabel={`${totalPoints} puntos acumulados`}>
+            <Star
+              size={15}
+              color="#FDE68A"
+              fill="#FDE68A"
+              strokeWidth={2.2}
+            />
+            <Text style={styles.pointsText}>{totalPoints} pts</Text>
+          </View>
         </View>
-        <View
-          style={styles.pointsBadge}
-          accessible
-          accessibilityLabel={`${totalPoints} puntos acumulados`}>
-          <Star
-            size={16}
-            color={COLORS.warning}
-            fill={COLORS.warning}
-            strokeWidth={2.2}
-          />
-          <Text style={styles.pointsText}>{totalPoints}</Text>
+
+        <View style={styles.headerActions}>
+          <TouchableOpacity
+            style={styles.glassButton}
+            onPress={onOpenProgress}
+            activeOpacity={0.75}
+            hitSlop={ACTION_HIT_SLOP}
+            accessibilityRole="button"
+            accessibilityLabel="Ver progreso">
+            <BarChart3 size={18} color={COLORS.card} strokeWidth={2.3} />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.glassButton}
+            onPress={onOpenSettings}
+            activeOpacity={0.75}
+            hitSlop={ACTION_HIT_SLOP}
+            accessibilityRole="button"
+            accessibilityLabel="Abrir configuración">
+            <Settings size={18} color={COLORS.card} strokeWidth={2.3} />
+          </TouchableOpacity>
         </View>
       </View>
 
-      <View style={styles.headerActions}>
-        <TouchableOpacity
-          style={styles.progressButton}
-          onPress={onOpenProgress}
-          activeOpacity={0.75}
-          hitSlop={PROGRESS_HIT_SLOP}
-          accessibilityRole="button"
-          accessibilityLabel="Ver progreso">
-          <BarChart3 size={15} color={COLORS.primary} strokeWidth={2.4} />
-          <Text style={styles.progressBtnText}>Progreso</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.settingsButton}
-          onPress={onOpenSettings}
-          activeOpacity={0.7}
-          hitSlop={SETTINGS_HIT_SLOP}
-          accessibilityRole="button"
-          accessibilityLabel="Abrir configuración">
-          <Settings size={19} color={COLORS.textSecondary} strokeWidth={2.2} />
-        </TouchableOpacity>
+      <View style={styles.greetingBlock}>
+        <View style={styles.greetingPill}>
+          <Sparkles size={13} color="#FDE68A" strokeWidth={2.5} />
+          <Text style={styles.greetingPillText}>¡Hora de jugar!</Text>
+        </View>
+        <Text style={styles.title}>¿Qué practicamos hoy?</Text>
+        <Text style={styles.subtitle}>
+          Elige una aventura matemática y suma estrellas
+        </Text>
       </View>
-    </View>
+    </GradientBox>
   );
 };
 
 const styles = StyleSheet.create({
-  header: {
+  hero: {
     paddingHorizontal: 20,
-    paddingBottom: 14,
+    paddingBottom: 38,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
+  },
+  decorOrbRight: {
+    position: 'absolute',
+    width: 170,
+    height: 170,
+    borderRadius: 85,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    top: -40,
+    right: -35,
+  },
+  decorOrbLeft: {
+    position: 'absolute',
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    bottom: -25,
+    left: -25,
+  },
+  topBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    marginBottom: 18,
   },
   avatarRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  avatarCircle: {
-    backgroundColor: COLORS.card,
-    borderRadius: 25,
+  avatarRing: {
+    borderRadius: 26,
     padding: 2,
-    borderWidth: 1.5,
-    borderColor: COLORS.border,
+    backgroundColor: 'rgba(255, 255, 255, 0.35)',
   },
   pointsBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: COLORS.warningLight,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 16,
+    paddingVertical: 6,
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: COLORS.warningBorder,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   pointsText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '800',
-    color: COLORS.warning,
+    color: COLORS.card,
   },
   headerActions: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 10,
   },
-  progressButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: COLORS.primarySoft,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: COLORS.primaryBorder,
-  },
-  progressBtnText: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: COLORS.primary,
-  },
-  settingsButton: {
-    backgroundColor: COLORS.surfaceMuted,
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+  glassButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.32)',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.border,
+  },
+  greetingBlock: {
+    gap: 4,
+  },
+  greetingPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    gap: 5,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 14,
+    marginBottom: 4,
+  },
+  greetingPillText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.card,
+  },
+  title: {
+    fontSize: 25,
+    fontWeight: '900',
+    color: COLORS.card,
+    letterSpacing: -0.5,
+  },
+  subtitle: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: 'rgba(255, 255, 255, 0.85)',
   },
 });

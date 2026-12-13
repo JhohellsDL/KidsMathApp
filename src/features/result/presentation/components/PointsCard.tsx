@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Star, Award } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 
 interface PointsCardProps {
   earnedPoints: number;
@@ -21,7 +21,7 @@ export const PointsCard = ({ earnedPoints, totalPoints }: PointsCardProps) => {
           />
         </View>
         <View style={styles.textContainer}>
-          <Text style={styles.label}>Puntos de esta ronda:</Text>
+          <Text style={styles.label}>Puntos de esta ronda</Text>
           <Text style={styles.value}>+{earnedPoints}</Text>
         </View>
       </View>
@@ -33,7 +33,7 @@ export const PointsCard = ({ earnedPoints, totalPoints }: PointsCardProps) => {
           <Award size={20} color={COLORS.primary} strokeWidth={2.2} />
         </View>
         <View style={styles.textContainer}>
-          <Text style={styles.label}>Puntos acumulados:</Text>
+          <Text style={styles.label}>Puntos acumulados</Text>
           <Text style={styles.totalValue}>{totalPoints}</Text>
         </View>
       </View>
@@ -46,13 +46,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     paddingVertical: 18,
     paddingHorizontal: 20,
-    borderRadius: 20,
+    borderRadius: 24,
     width: '100%',
-    marginBottom: 18,
-    borderWidth: 2,
+    marginBottom: 16,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
+    ...SHADOWS.card,
   },
   row: {
     flexDirection: 'row',
@@ -61,9 +60,9 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   iconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
+    width: 40,
+    height: 40,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -99,6 +98,6 @@ const styles = StyleSheet.create({
   totalValue: {
     fontSize: 18,
     fontWeight: '800',
-    color: COLORS.warning,
+    color: COLORS.primary,
   },
 });

@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import { X, Star, CheckCircle2 } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
 
 interface GameHeaderProps {
   progress: number;
@@ -9,6 +10,7 @@ interface GameHeaderProps {
   totalExercises: number;
   points: number;
   correctAnswers: number;
+  topInset: number;
   onExitPress?: () => void;
 }
 
@@ -20,29 +22,40 @@ export const GameHeader = ({
   totalExercises,
   points,
   correctAnswers,
+  topInset,
   onExitPress,
 }: GameHeaderProps) => {
   return (
-    <View style={styles.header}>
+    <GradientBox
+      colors={GRADIENTS.hero}
+      style={[styles.header, { paddingTop: topInset + 12 }]}>
       <View style={styles.topRow}>
         {onExitPress && (
           <TouchableOpacity
             style={styles.closeButton}
             onPress={onExitPress}
-            activeOpacity={0.7}
+            activeOpacity={0.75}
             hitSlop={CLOSE_HIT_SLOP}
             accessibilityRole="button"
             accessibilityLabel="Salir de la partida">
-            <X size={18} color={COLORS.textMuted} strokeWidth={2.6} />
+            <X size={18} color={COLORS.card} strokeWidth={2.6} />
           </TouchableOpacity>
         )}
 
         <View style={styles.progressContainer}>
           <View style={styles.barBg}>
-            <Animated.View style={[styles.barFill, { width: `${progress}%` }]} />
+            <Animated.View
+              style={[styles.barFillWrapper, { width: `${progress}%` }]}>
+              <GradientBox
+                colors={GRADIENTS.ctaMint}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
+                style={styles.barFill}
+              />
+            </Animated.View>
           </View>
           <Text style={styles.counterText}>
-            {currentIndex + 1} de {totalExercises}
+            Reto {currentIndex + 1} de {totalExercises}
           </Text>
         </View>
       </View>
@@ -50,66 +63,67 @@ export const GameHeader = ({
       <View style={styles.statsRow}>
         <View style={styles.badge}>
           <Star
-            size={15}
-            color={COLORS.warning}
-            fill={COLORS.warning}
+            size={14}
+            color="#FDE68A"
+            fill="#FDE68A"
             strokeWidth={2.2}
           />
           <Text style={styles.badgeText}>{points} pts</Text>
         </View>
-        <View style={[styles.badge, styles.correctBadge]}>
-          <CheckCircle2 size={15} color={COLORS.success} strokeWidth={2.4} />
+        <View style={styles.badge}>
+          <CheckCircle2 size={14} color="#6EE7B7" strokeWidth={2.5} />
           <Text style={styles.badgeText}>{correctAnswers} aciertos</Text>
         </View>
       </View>
-    </View>
+    </GradientBox>
   );
 };
 
 const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 20,
-    paddingTop: 12,
-    paddingBottom: 14,
-    backgroundColor: COLORS.card,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    paddingBottom: 18,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
   },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 12,
     gap: 12,
   },
   closeButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: COLORS.surfaceMuted,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   progressContainer: {
     flex: 1,
   },
   barBg: {
-    height: 10,
-    backgroundColor: COLORS.border,
+    height: 11,
+    backgroundColor: 'rgba(255, 255, 255, 0.24)',
     borderRadius: 8,
     overflow: 'hidden',
-    marginBottom: 4,
+    marginBottom: 5,
+  },
+  barFillWrapper: {
+    height: '100%',
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   barFill: {
-    height: '100%',
-    backgroundColor: COLORS.primary,
-    borderRadius: 8,
+    flex: 1,
   },
   counterText: {
     fontSize: 12,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: 'rgba(255, 255, 255, 0.9)',
     textAlign: 'right',
   },
   statsRow: {
@@ -121,20 +135,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: COLORS.surfaceMuted,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
     paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 12,
+    paddingVertical: 6,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: COLORS.border,
-  },
-  correctBadge: {
-    backgroundColor: COLORS.successLight,
-    borderColor: COLORS.successBorder,
+    borderColor: 'rgba(255, 255, 255, 0.24)',
   },
   badgeText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.text,
+    fontSize: 13,
+    fontWeight: '800',
+    color: COLORS.card,
   },
 });

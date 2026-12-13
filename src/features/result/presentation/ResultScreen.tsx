@@ -6,7 +6,8 @@ import { Gift, RotateCcw } from 'lucide-react-native';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { ButtonBig } from '../../../ui/components/ButtonBig';
 import { AdBanner } from '../../../ui/components/AdBanner';
-import { COLORS } from '../../../ui/theme/colors';
+import { GradientBox } from '../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS, SHADOWS } from '../../../ui/theme/colors';
 import { StatsOverview } from './components/StatsOverview';
 import { PointsCard } from './components/PointsCard';
 import { useResultScreen } from './hooks/useResultScreen';
@@ -43,38 +44,40 @@ export const ResultScreen = ({ navigation }: Props) => {
     <View style={styles.container}>
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={[
-          styles.scrollContent,
-          { paddingTop: insets.top, paddingBottom: insets.bottom + 32 },
-        ]}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}
         showsVerticalScrollIndicator={false}>
-        <Animated.View
-          style={[
-            styles.content,
-            {
-              transform: [{ scale: scaleAnim }],
-              opacity: fadeAnim,
-            },
-          ]}>
+        <GradientBox
+          colors={GRADIENTS.hero}
+          style={[styles.heroBanner, { paddingTop: insets.top + 18 }]}>
+          <View style={styles.decorOrb} />
           <View style={styles.categoryBadge}>
             <Text style={styles.categoryBadgeText}>{categoryName}</Text>
           </View>
 
-          <View style={styles.headerContainer}>
+          <Animated.View
+            style={[
+              styles.headerContainer,
+              {
+                transform: [{ scale: scaleAnim }],
+                opacity: fadeAnim,
+              },
+            ]}>
             <View
               style={[
                 styles.heroIconCircle,
                 { backgroundColor: feedback.iconBg },
               ]}>
               <FeedbackIcon
-                size={52}
+                size={50}
                 color={feedback.iconColor}
                 strokeWidth={2.2}
               />
             </View>
             <Text style={styles.title}>{feedback.title}</Text>
-          </View>
+          </Animated.View>
+        </GradientBox>
 
+        <View style={styles.body}>
           <StatsOverview
             correctAnswers={correctAnswers}
             totalExercises={totalExercises}
@@ -88,29 +91,31 @@ export const ResultScreen = ({ navigation }: Props) => {
               {feedback.motivationalText}
             </Text>
           </View>
-        </Animated.View>
 
-        {canDoublePoints && (
-          <View style={styles.rewardButtonContainer}>
-            <Text style={styles.optionalAdText}>Opcional:</Text>
+          {canDoublePoints && (
+            <View style={styles.rewardButtonContainer}>
+              <Text style={styles.optionalAdText}>Opcional:</Text>
+              <ButtonBig
+                title="Ver video para duplicar puntos"
+                icon={<Gift size={20} color={COLORS.card} strokeWidth={2.4} />}
+                onPress={handleDoublePoints}
+                gradientColors={GRADIENTS.ctaReward}
+              />
+            </View>
+          )}
+
+          <AdBanner />
+
+          <View style={styles.buttonContainer}>
             <ButtonBig
-              title="Ver video para duplicar puntos"
-              icon={<Gift size={22} color={COLORS.card} strokeWidth={2.4} />}
-              onPress={handleDoublePoints}
-              backgroundColor="#7C3AED"
+              title="Jugar otra ronda"
+              icon={
+                <RotateCcw size={20} color={COLORS.card} strokeWidth={2.5} />
+              }
+              onPress={handlePlayAgain}
+              gradientColors={GRADIENTS.ctaMint}
             />
           </View>
-        )}
-
-        <AdBanner />
-
-        <View style={styles.buttonContainer}>
-          <ButtonBig
-            title="Jugar otra ronda"
-            icon={<RotateCcw size={22} color={COLORS.card} strokeWidth={2.5} />}
-            onPress={handlePlayAgain}
-            backgroundColor={COLORS.primary}
-          />
         </View>
       </ScrollView>
     </View>
@@ -125,55 +130,72 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
-  scrollContent: {
-    paddingHorizontal: 20,
-  },
-  content: {
+  heroBanner: {
     alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingBottom: 44,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
+  },
+  decorOrb: {
+    position: 'absolute',
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: 'rgba(255, 255, 255, 0.09)',
+    top: -50,
+    right: -40,
   },
   categoryBadge: {
-    backgroundColor: COLORS.primaryLight,
-    paddingHorizontal: 16,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    paddingHorizontal: 14,
     paddingVertical: 6,
-    borderRadius: 20,
-    marginVertical: 16,
+    borderRadius: 18,
+    marginBottom: 18,
     borderWidth: 1,
-    borderColor: COLORS.primaryBorder,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   categoryBadgeText: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: COLORS.primary,
+    fontSize: 12,
+    fontWeight: '800',
+    color: COLORS.card,
     textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    letterSpacing: 0.6,
   },
   headerContainer: {
     alignItems: 'center',
-    marginBottom: 24,
   },
   heroIconCircle: {
-    width: 104,
-    height: 104,
-    borderRadius: 52,
+    width: 96,
+    height: 96,
+    borderRadius: 48,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,
+    borderWidth: 4,
+    borderColor: 'rgba(255, 255, 255, 0.85)',
+    ...SHADOWS.floating,
   },
   title: {
-    fontSize: 28,
-    fontWeight: '800',
-    color: COLORS.text,
+    fontSize: 27,
+    fontWeight: '900',
+    color: COLORS.card,
     textAlign: 'center',
     letterSpacing: -0.5,
+  },
+  body: {
+    paddingHorizontal: 20,
+    marginTop: -24,
   },
   motivationalBox: {
     backgroundColor: COLORS.card,
     padding: 16,
-    borderRadius: 16,
+    borderRadius: 20,
     width: '100%',
     marginBottom: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
+    ...SHADOWS.card,
   },
   motivationalText: {
     fontSize: 14,
@@ -184,7 +206,7 @@ const styles = StyleSheet.create({
   },
   rewardButtonContainer: {
     alignItems: 'center',
-    marginVertical: 10,
+    marginVertical: 8,
     width: '100%',
   },
   optionalAdText: {
@@ -196,7 +218,7 @@ const styles = StyleSheet.create({
   buttonContainer: {
     alignItems: 'center',
     marginTop: 10,
-    marginBottom: 20,
+    marginBottom: 12,
     width: '100%',
   },
 });

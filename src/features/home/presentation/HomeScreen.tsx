@@ -2,10 +2,10 @@ import React from 'react';
 import { View, Text, StyleSheet, Animated, ScrollView } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Sparkles, Play } from 'lucide-react-native';
+import { Play } from 'lucide-react-native';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { ButtonBig } from '../../../ui/components/ButtonBig';
-import { COLORS } from '../../../ui/theme/colors';
+import { COLORS, GRADIENTS } from '../../../ui/theme/colors';
 import { HomeHeader } from './components/HomeHeader';
 import { CategoryCard } from './components/CategoryCard';
 import { QuickSettingsBar } from './components/QuickSettingsBar';
@@ -34,33 +34,33 @@ export const HomeScreen = ({ navigation }: Props) => {
   } = useHomeScreen();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingTop: insets.top, paddingBottom: insets.bottom + 32 },
-      ]}>
+    <View style={styles.container}>
       <HomeHeader
         totalPoints={totalPoints}
+        topInset={insets.top}
         onOpenProgress={() => navigation.navigate('Progress')}
         onOpenSettings={() => setIsSettingsVisible(true)}
       />
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: insets.bottom + 36 },
+        ]}
         showsVerticalScrollIndicator={false}>
-        <View style={styles.titleSection}>
-          <View style={styles.greetingRow}>
-            <Sparkles size={15} color={COLORS.primary} strokeWidth={2.4} />
-            <Text style={styles.greeting}>¡Hora de jugar!</Text>
-          </View>
-          <Text style={styles.title}>Elige tu actividad</Text>
-          <Text style={styles.subtitle}>
-            Selecciona el tipo de práctica matemática de hoy
-          </Text>
+        <QuickSettingsBar
+          difficultyLabel={difficultyLabel}
+          exerciseCount={exerciseCount}
+          onPressSettings={() => setIsSettingsVisible(true)}
+        />
+
+        <View style={styles.sectionHeader}>
+          <Text style={styles.sectionTitle}>Actividades</Text>
+          <Text style={styles.sectionHint}>6 modos disponibles</Text>
         </View>
 
-        <View style={styles.categoriesList}>
+        <View style={styles.categoriesGrid}>
           {CATEGORIES.map(cat => (
             <CategoryCard
               key={cat.id}
@@ -71,18 +71,12 @@ export const HomeScreen = ({ navigation }: Props) => {
           ))}
         </View>
 
-        <QuickSettingsBar
-          difficultyLabel={difficultyLabel}
-          exerciseCount={exerciseCount}
-          onPressSettings={() => setIsSettingsVisible(true)}
-        />
-
         <Animated.View style={{ transform: [{ scale: pulseAnim }] }}>
           <ButtonBig
             title="¡EMPEZAR AHORA!"
-            icon={<Play size={22} color={COLORS.card} fill={COLORS.card} />}
+            icon={<Play size={20} color={COLORS.card} fill={COLORS.card} />}
             onPress={() => handleStartGame(() => navigation.navigate('Game'))}
-            backgroundColor={COLORS.success}
+            gradientColors={GRADIENTS.ctaMint}
           />
         </Animated.View>
       </ScrollView>
@@ -106,41 +100,34 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
+    marginTop: -22,
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 35,
+    paddingTop: 2,
   },
-  titleSection: {
-    marginBottom: 18,
-  },
-  greetingRow: {
+  sectionHeader: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    marginBottom: 4,
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    marginBottom: 14,
   },
-  greeting: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.primary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  title: {
-    fontSize: 26,
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: '800',
     color: COLORS.text,
-    letterSpacing: -0.5,
-    marginBottom: 4,
+    letterSpacing: -0.3,
   },
-  subtitle: {
-    fontSize: 14,
+  sectionHint: {
+    fontSize: 12,
+    fontWeight: '600',
     color: COLORS.textMuted,
   },
-  categoriesList: {
-    gap: 12,
-    marginBottom: 20,
+  categoriesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 14,
+    marginBottom: 24,
   },
 });

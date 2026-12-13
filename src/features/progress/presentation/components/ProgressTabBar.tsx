@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { TrendingUp, Clock } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS, SHADOWS } from '../../../../ui/theme/colors';
 
 export type ProgressTab = 'summary' | 'history';
 
@@ -20,77 +21,106 @@ export const ProgressTabBar = ({
   const isHistory = activeTab === 'history';
 
   return (
-    <View style={styles.tabBar} accessibilityRole="tablist">
-      <TouchableOpacity
-        style={[styles.tab, isSummary && styles.tabActive]}
-        onPress={() => onTabChange('summary')}
-        activeOpacity={0.8}
-        accessibilityRole="tab"
-        accessibilityState={{ selected: isSummary }}>
-        <TrendingUp
-          size={16}
-          color={isSummary ? COLORS.primaryDark : COLORS.textMuted}
-          strokeWidth={2.4}
-        />
-        <Text style={[styles.tabText, isSummary && styles.tabTextActive]}>
-          Resumen
-        </Text>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={[styles.tab, isHistory && styles.tabActive]}
-        onPress={() => onTabChange('history')}
-        activeOpacity={0.8}
-        accessibilityRole="tab"
-        accessibilityState={{ selected: isHistory }}>
-        <Clock
-          size={16}
-          color={isHistory ? COLORS.primaryDark : COLORS.textMuted}
-          strokeWidth={2.4}
-        />
-        <Text style={[styles.tabText, isHistory && styles.tabTextActive]}>
-          Historial ({sessionsCount})
-        </Text>
-      </TouchableOpacity>
+    <View style={styles.wrapper}>
+      <View style={styles.pillBar} accessibilityRole="tablist">
+        <TouchableOpacity
+          style={styles.tabTouch}
+          onPress={() => onTabChange('summary')}
+          activeOpacity={0.85}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: isSummary }}>
+          {isSummary ? (
+            <GradientBox
+              colors={GRADIENTS.ctaPrimary}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.tabActive}>
+              <TrendingUp size={15} color={COLORS.card} strokeWidth={2.5} />
+              <Text style={styles.tabTextActive}>Resumen</Text>
+            </GradientBox>
+          ) : (
+            <View style={styles.tabInactive}>
+              <TrendingUp
+                size={15}
+                color={COLORS.textMuted}
+                strokeWidth={2.4}
+              />
+              <Text style={styles.tabText}>Resumen</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.tabTouch}
+          onPress={() => onTabChange('history')}
+          activeOpacity={0.85}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: isHistory }}>
+          {isHistory ? (
+            <GradientBox
+              colors={GRADIENTS.ctaPrimary}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.tabActive}>
+              <Clock size={15} color={COLORS.card} strokeWidth={2.5} />
+              <Text style={styles.tabTextActive}>
+                Historial ({sessionsCount})
+              </Text>
+            </GradientBox>
+          ) : (
+            <View style={styles.tabInactive}>
+              <Clock size={15} color={COLORS.textMuted} strokeWidth={2.4} />
+              <Text style={styles.tabText}>Historial ({sessionsCount})</Text>
+            </View>
+          )}
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  tabBar: {
-    flexDirection: 'row',
+  wrapper: {
     paddingHorizontal: 20,
-    paddingVertical: 12,
-    gap: 10,
-    backgroundColor: COLORS.card,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    marginTop: -22,
+    marginBottom: 8,
   },
-  tab: {
-    flex: 1,
+  pillBar: {
     flexDirection: 'row',
-    gap: 6,
-    paddingVertical: 10,
-    borderRadius: 14,
-    backgroundColor: COLORS.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
+    backgroundColor: COLORS.card,
+    borderRadius: 24,
+    padding: 5,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 3,
-    borderBottomColor: COLORS.borderDark,
+    ...SHADOWS.floating,
+  },
+  tabTouch: {
+    flex: 1,
   },
   tabActive: {
-    backgroundColor: COLORS.primaryLight,
-    borderColor: COLORS.primary,
-    borderBottomColor: COLORS.primaryDark,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 11,
+    borderRadius: 20,
+  },
+  tabInactive: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 11,
+    borderRadius: 20,
   },
   tabText: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '700',
     color: COLORS.textMuted,
   },
   tabTextActive: {
-    color: COLORS.primaryDark,
+    fontSize: 13,
     fontWeight: '800',
+    color: COLORS.card,
   },
 });

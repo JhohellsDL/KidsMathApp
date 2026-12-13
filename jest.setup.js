@@ -102,5 +102,21 @@ jest.mock('lucide-react-native', () => {
   );
 });
 
+jest.mock('react-native-svg', () => {
+  const React = require('react');
+  const { View } = require('react-native');
+  const MockSvg = ({ children, ...props }) =>
+    React.createElement(View, props, children);
+  return {
+    __esModule: true,
+    default: MockSvg,
+    Svg: MockSvg,
+    Defs: MockSvg,
+    LinearGradient: MockSvg,
+    Stop: () => null,
+    Rect: () => null,
+  };
+});
+
 
 

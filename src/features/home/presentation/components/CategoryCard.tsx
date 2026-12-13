@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Check, type LucideIcon } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 
 export interface CategoryItem {
   id: string;
@@ -10,6 +11,7 @@ export interface CategoryItem {
   badge: string;
   icon: LucideIcon;
   color: string;
+  gradient: readonly [string, string];
 }
 
 interface CategoryCardProps {
@@ -31,121 +33,104 @@ export const CategoryCard = ({
         styles.card,
         isSelected && {
           borderColor: category.color,
-          borderBottomColor: category.color,
           backgroundColor: COLORS.card,
+          shadowColor: category.color,
+          shadowOpacity: 0.22,
         },
       ]}
       onPress={onSelect}
-      activeOpacity={0.85}
+      activeOpacity={0.86}
       accessibilityRole="radio"
       accessibilityState={{ selected: isSelected }}
       accessibilityLabel={`${category.title}. ${category.subtitle}`}>
-      <View
-        style={[
-          styles.iconBox,
-          {
-            backgroundColor: isSelected
-              ? `${category.color}15`
-              : COLORS.surfaceMuted,
-          },
-        ]}>
-        <Icon
-          size={24}
-          color={isSelected ? category.color : COLORS.textSubtle}
-          strokeWidth={2.5}
-        />
-      </View>
+      <View style={styles.topRow}>
+        <GradientBox
+          colors={category.gradient}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={styles.iconTile}>
+          <Icon size={24} color={COLORS.card} strokeWidth={2.6} />
+        </GradientBox>
 
-      <View style={styles.info}>
-        <View style={styles.titleRow}>
-          <Text
-            style={[styles.title, isSelected && { color: category.color }]}>
-            {category.title}
-          </Text>
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{category.badge}</Text>
+        {isSelected ? (
+          <View
+            style={[
+              styles.checkBadge,
+              { backgroundColor: category.color },
+            ]}>
+            <Check size={13} color={COLORS.card} strokeWidth={3} />
           </View>
-        </View>
-        <Text style={styles.subtitle}>{category.subtitle}</Text>
-      </View>
-
-      <View
-        style={[
-          styles.radio,
-          isSelected && {
-            borderColor: category.color,
-            backgroundColor: category.color,
-          },
-        ]}>
-        {isSelected && (
-          <Check size={14} color={COLORS.card} strokeWidth={3} />
+        ) : (
+          <View style={styles.exampleBadge}>
+            <Text style={styles.exampleText}>{category.badge}</Text>
+          </View>
         )}
       </View>
+
+      <Text
+        style={[styles.title, isSelected && { color: category.color }]}
+        numberOfLines={1}>
+        {category.title}
+      </Text>
+      <Text style={styles.subtitle} numberOfLines={2}>
+        {category.subtitle}
+      </Text>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: '48%',
     backgroundColor: COLORS.card,
-    borderRadius: 20,
-    padding: 16,
+    borderRadius: 24,
+    padding: 15,
     borderWidth: 2,
-    borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
+    borderColor: 'transparent',
+    ...SHADOWS.card,
   },
-  iconBox: {
-    width: 52,
-    height: 52,
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  iconTile: {
+    width: 48,
+    height: 48,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 14,
   },
-  info: {
-    flex: 1,
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    marginBottom: 4,
-    paddingRight: 8,
-  },
-  title: {
-    flexShrink: 1,
-    fontSize: 17,
-    fontWeight: '700',
-    color: COLORS.text,
-  },
-  badge: {
-    backgroundColor: COLORS.surfaceMuted,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 8,
-  },
-  badgeText: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: COLORS.textSubtle,
-  },
-  subtitle: {
-    fontSize: 13,
-    color: COLORS.textMuted,
-    lineHeight: 18,
-  },
-  radio: {
+  checkBadge: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    borderWidth: 2,
-    borderColor: COLORS.borderDark,
     alignItems: 'center',
     justifyContent: 'center',
-    marginLeft: 6,
+  },
+  exampleBadge: {
+    backgroundColor: COLORS.surfaceMuted,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 10,
+  },
+  exampleText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: COLORS.textSubtle,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: COLORS.text,
+    marginBottom: 3,
+    letterSpacing: -0.2,
+  },
+  subtitle: {
+    fontSize: 12,
+    color: COLORS.textMuted,
+    lineHeight: 16,
+    fontWeight: '500',
   },
 });

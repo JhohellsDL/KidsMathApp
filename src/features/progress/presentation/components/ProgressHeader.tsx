@@ -1,9 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { ArrowLeft, BarChart3, Trash2 } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS } from '../../../../ui/theme/colors';
 
 interface ProgressHeaderProps {
+  topInset: number;
   onBack: () => void;
   onClear: () => void;
   hasSessions: boolean;
@@ -12,40 +14,44 @@ interface ProgressHeaderProps {
 const BUTTON_HIT_SLOP = { top: 8, bottom: 8, left: 8, right: 8 };
 
 export const ProgressHeader = ({
+  topInset,
   onBack,
   onClear,
   hasSessions,
 }: ProgressHeaderProps) => {
   return (
-    <View style={styles.header}>
+    <GradientBox
+      colors={GRADIENTS.hero}
+      style={[styles.header, { paddingTop: topInset + 12 }]}>
       <TouchableOpacity
-        style={styles.backButton}
+        style={styles.glassButton}
         onPress={onBack}
-        activeOpacity={0.7}
+        activeOpacity={0.75}
         hitSlop={BUTTON_HIT_SLOP}
         accessibilityRole="button"
         accessibilityLabel="Volver">
-        <ArrowLeft size={20} color={COLORS.text} strokeWidth={2.5} />
+        <ArrowLeft size={20} color={COLORS.card} strokeWidth={2.5} />
       </TouchableOpacity>
+
       <View style={styles.titleRow}>
-        <BarChart3 size={19} color={COLORS.primary} strokeWidth={2.4} />
+        <BarChart3 size={19} color={COLORS.card} strokeWidth={2.4} />
         <Text style={styles.headerTitle}>Mi Progreso</Text>
       </View>
+
       {hasSessions ? (
         <TouchableOpacity
           style={styles.clearBtn}
           onPress={onClear}
-          activeOpacity={0.7}
+          activeOpacity={0.75}
           hitSlop={BUTTON_HIT_SLOP}
           accessibilityRole="button"
           accessibilityLabel="Borrar historial">
-          <Trash2 size={14} color={COLORS.danger} strokeWidth={2.4} />
-          <Text style={styles.clearBtnText}>Borrar</Text>
+          <Trash2 size={16} color={COLORS.card} strokeWidth={2.3} />
         </TouchableOpacity>
       ) : (
         <View style={styles.placeholder} />
       )}
-    </View>
+    </GradientBox>
   );
 };
 
@@ -55,44 +61,40 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingVertical: 14,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: COLORS.card,
+    paddingBottom: 34,
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30,
   },
-  backButton: {
+  glassButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: COLORS.surfaceMuted,
+    backgroundColor: 'rgba(255, 255, 255, 0.22)',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
   },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 7,
   },
   headerTitle: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: COLORS.text,
+    fontSize: 19,
+    fontWeight: '900',
+    color: COLORS.card,
+    letterSpacing: -0.3,
   },
   clearBtn: {
-    flexDirection: 'row',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(239, 68, 68, 0.35)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     alignItems: 'center',
-    gap: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 10,
-    backgroundColor: COLORS.dangerLight,
-  },
-  clearBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: COLORS.danger,
+    justifyContent: 'center',
   },
   placeholder: {
     width: 40,

@@ -27,12 +27,9 @@ export const ProgressScreen = ({ navigation }: Props) => {
   } = useProgressScreen();
 
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingTop: insets.top, paddingBottom: insets.bottom },
-      ]}>
+    <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       <ProgressHeader
+        topInset={insets.top}
         onBack={() => navigation.goBack()}
         onClear={() => setIsClearModalVisible(true)}
         hasSessions={sessions.length > 0}
@@ -76,7 +73,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
   listContent: {
-    padding: 20,
-    gap: 12,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 24,
   },
 });

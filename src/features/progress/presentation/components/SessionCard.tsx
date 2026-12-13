@@ -6,7 +6,7 @@ import {
   formatDurationFriendly,
   formatSessionDate,
 } from '../../../../domain/validators/progressCalculator';
-import { COLORS } from '../../../../ui/theme/colors';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 import { CATEGORY_META, DEFAULT_CATEGORY_META } from '../progressConstants';
 
 interface SessionCardProps {
@@ -30,10 +30,7 @@ export const SessionCard = ({ session }: SessionCardProps) => {
       <View style={styles.sessionHeader}>
         <View style={styles.sessionTitleRow}>
           <View
-            style={[
-              styles.iconBox,
-              { backgroundColor: `${meta.color}15` },
-            ]}>
+            style={[styles.iconBox, { backgroundColor: `${meta.color}18` }]}>
             <CategoryIcon size={19} color={meta.color} strokeWidth={2.4} />
           </View>
           <View>
@@ -96,13 +93,12 @@ export const SessionCard = ({ session }: SessionCardProps) => {
 const styles = StyleSheet.create({
   sessionCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 20,
+    borderRadius: 24,
     padding: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
     marginBottom: 12,
+    ...SHADOWS.card,
   },
   sessionHeader: {
     flexDirection: 'row',
@@ -115,9 +111,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconBox: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
+    width: 40,
+    height: 40,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
@@ -137,8 +133,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 10,
+    paddingVertical: 5,
+    borderRadius: 12,
   },
   statusCompleted: {
     backgroundColor: COLORS.successLight,
@@ -160,7 +156,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     backgroundColor: COLORS.background,
-    borderRadius: 14,
+    borderRadius: 16,
     paddingVertical: 10,
     paddingHorizontal: 12,
   },

@@ -4,7 +4,7 @@ import { Sparkles, Clock, Calendar, Target, Trophy } from 'lucide-react-native';
 import { ProgressSummary } from '../../../../domain/models/Progress';
 import { ExerciseCategory } from '../../../../domain/models/Exercise';
 import { formatDurationFriendly } from '../../../../domain/validators/progressCalculator';
-import { COLORS } from '../../../../ui/theme/colors';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 import { CATEGORY_META, DEFAULT_CATEGORY_META } from '../progressConstants';
 
 interface MetricsOverviewProps {
@@ -19,7 +19,7 @@ export const MetricsOverview = ({ summary }: MetricsOverviewProps) => {
       showsVerticalScrollIndicator={false}>
       <View style={styles.banner}>
         <View style={styles.bannerIconBox}>
-          <Sparkles size={26} color={COLORS.warning} strokeWidth={2.2} />
+          <Sparkles size={24} color={COLORS.warning} strokeWidth={2.3} />
         </View>
         <View style={styles.bannerTextContainer}>
           <Text style={styles.bannerTitle}>¡Gran esfuerzo!</Text>
@@ -32,50 +32,38 @@ export const MetricsOverview = ({ summary }: MetricsOverviewProps) => {
       </View>
 
       <View style={styles.metricsGrid}>
-        <View style={[styles.metricCard, styles.metricCardPrimary]}>
-          <Clock
-            size={24}
-            color={COLORS.primary}
-            strokeWidth={2.3}
-            style={styles.metricIcon}
-          />
+        <View style={styles.metricCard}>
+          <View style={[styles.metricIconBox, styles.primaryIconBg]}>
+            <Clock size={20} color={COLORS.primary} strokeWidth={2.4} />
+          </View>
           <Text style={styles.metricVal}>
             {formatDurationFriendly(summary.totalPracticeSeconds)}
           </Text>
           <Text style={styles.metricLabel}>Tiempo total</Text>
         </View>
 
-        <View style={[styles.metricCard, styles.metricCardSuccess]}>
-          <Calendar
-            size={24}
-            color={COLORS.success}
-            strokeWidth={2.3}
-            style={styles.metricIcon}
-          />
+        <View style={styles.metricCard}>
+          <View style={[styles.metricIconBox, styles.successIconBg]}>
+            <Calendar size={20} color={COLORS.success} strokeWidth={2.4} />
+          </View>
           <Text style={styles.metricVal}>
             {formatDurationFriendly(summary.todayPracticeSeconds)}
           </Text>
           <Text style={styles.metricLabel}>Tiempo hoy</Text>
         </View>
 
-        <View style={[styles.metricCard, styles.metricCardWarning]}>
-          <Target
-            size={24}
-            color={COLORS.warning}
-            strokeWidth={2.3}
-            style={styles.metricIcon}
-          />
+        <View style={styles.metricCard}>
+          <View style={[styles.metricIconBox, styles.warningIconBg]}>
+            <Target size={20} color={COLORS.warning} strokeWidth={2.4} />
+          </View>
           <Text style={styles.metricVal}>{summary.accuracyPercentage}%</Text>
           <Text style={styles.metricLabel}>Precisión global</Text>
         </View>
 
-        <View style={[styles.metricCard, styles.metricCardDefault]}>
-          <Trophy
-            size={24}
-            color={COLORS.textSecondary}
-            strokeWidth={2.3}
-            style={styles.metricIcon}
-          />
+        <View style={styles.metricCard}>
+          <View style={[styles.metricIconBox, styles.accentIconBg]}>
+            <Trophy size={20} color={COLORS.accent} strokeWidth={2.4} />
+          </View>
           <Text style={styles.metricVal}>{summary.completedSessionsCount}</Text>
           <Text style={styles.metricLabel}>Sesiones logradas</Text>
         </View>
@@ -112,7 +100,7 @@ export const MetricsOverview = ({ summary }: MetricsOverviewProps) => {
                     <View
                       style={[
                         styles.catIconBox,
-                        { backgroundColor: `${meta.color}15` },
+                        { backgroundColor: `${meta.color}18` },
                       ]}>
                       <CategoryIcon
                         size={20}
@@ -150,25 +138,24 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingTop: 12,
     paddingBottom: 30,
   },
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFBEB',
-    borderRadius: 20,
+    backgroundColor: COLORS.card,
+    borderRadius: 24,
     padding: 16,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.warningBorder,
-    borderBottomWidth: 4,
-    borderBottomColor: '#FCD34D',
-    marginBottom: 20,
+    marginBottom: 18,
+    ...SHADOWS.card,
   },
   bannerIconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
+    width: 46,
+    height: 46,
+    borderRadius: 16,
     backgroundColor: COLORS.warningLight,
     alignItems: 'center',
     justifyContent: 'center',
@@ -180,11 +167,11 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#92400E',
+    color: COLORS.text,
   },
   bannerSubtitle: {
     fontSize: 13,
-    color: '#B45309',
+    color: COLORS.textMuted,
     marginTop: 2,
     lineHeight: 18,
     fontWeight: '500',
@@ -193,44 +180,42 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    gap: 12,
+    rowGap: 12,
     marginBottom: 24,
   },
   metricCard: {
     width: '48%',
     backgroundColor: COLORS.card,
-    borderRadius: 20,
+    borderRadius: 24,
     padding: 16,
     alignItems: 'center',
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
+    ...SHADOWS.card,
   },
-  metricCardPrimary: {
-    backgroundColor: COLORS.primarySoft,
-    borderColor: COLORS.primaryBorder,
-    borderBottomColor: '#7DD3FC',
+  metricIconBox: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
   },
-  metricCardSuccess: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#BBF7D0',
-    borderBottomColor: COLORS.successBorder,
+  primaryIconBg: {
+    backgroundColor: COLORS.primaryLight,
   },
-  metricCardWarning: {
-    backgroundColor: '#FFFBEB',
-    borderColor: COLORS.warningBorder,
-    borderBottomColor: '#FCD34D',
+  successIconBg: {
+    backgroundColor: COLORS.successLight,
   },
-  metricCardDefault: {
-    backgroundColor: COLORS.background,
+  warningIconBg: {
+    backgroundColor: COLORS.warningLight,
   },
-  metricIcon: {
-    marginBottom: 8,
+  accentIconBg: {
+    backgroundColor: COLORS.accentLight,
   },
   metricVal: {
     fontSize: 20,
-    fontWeight: '800',
+    fontWeight: '900',
     color: COLORS.text,
   },
   metricLabel: {
@@ -240,31 +225,31 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   sectionTitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '800',
     color: COLORS.text,
     marginBottom: 12,
+    letterSpacing: -0.2,
   },
   categoriesBreakdown: {
     gap: 10,
   },
   catCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 18,
+    borderRadius: 22,
     padding: 14,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
+    ...SHADOWS.card,
   },
   catHeader: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   catIconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
+    width: 42,
+    height: 42,
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -274,7 +259,7 @@ const styles = StyleSheet.create({
   },
   catTitle: {
     fontSize: 15,
-    fontWeight: '700',
+    fontWeight: '800',
     color: COLORS.text,
   },
   catSubtitle: {
@@ -285,18 +270,18 @@ const styles = StyleSheet.create({
   catAccuracyBadge: {
     backgroundColor: COLORS.successLight,
     paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 10,
+    paddingVertical: 5,
+    borderRadius: 12,
   },
   catAccuracyText: {
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
     color: COLORS.successDark,
   },
   emptyCard: {
     padding: 20,
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 20,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: COLORS.border,

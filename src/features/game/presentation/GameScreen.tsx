@@ -4,7 +4,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RootStackParamList } from '../../../app/navigation/AppNavigator';
 import { OptionCard } from '../../../ui/components/OptionCard';
-import { COLORS } from '../../../ui/theme/colors';
+import { COLORS, SHADOWS } from '../../../ui/theme/colors';
 import { GameHeader } from './components/GameHeader';
 import { ComparisonArena } from './components/ComparisonArena';
 import { FeedbackBanner } from './components/FeedbackBanner';
@@ -63,17 +63,14 @@ export const GameScreen = ({ navigation }: Props) => {
     currentExercise.category === 'resta_incompleta';
 
   return (
-    <View
-      style={[
-        styles.container,
-        { paddingTop: insets.top, paddingBottom: insets.bottom },
-      ]}>
+    <View style={[styles.container, { paddingBottom: insets.bottom }]}>
       <GameHeader
         progress={progress}
         currentIndex={currentExerciseIndex}
         totalExercises={totalExercises}
         points={correctAnswers * 10}
         correctAnswers={correctAnswers}
+        topInset={insets.top}
         onExitPress={() => setIsExitModalVisible(true)}
       />
 
@@ -194,17 +191,16 @@ const styles = StyleSheet.create({
   },
   exerciseCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 24,
+    borderRadius: 28,
     padding: 22,
     alignItems: 'center',
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
     marginBottom: 16,
+    ...SHADOWS.card,
   },
   questionText: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: '700',
     color: COLORS.primary,
     marginBottom: 14,
@@ -216,7 +212,7 @@ const styles = StyleSheet.create({
   },
   operationText: {
     fontSize: 40,
-    fontWeight: '800',
+    fontWeight: '900',
     color: COLORS.text,
     textAlign: 'center',
     letterSpacing: -0.5,

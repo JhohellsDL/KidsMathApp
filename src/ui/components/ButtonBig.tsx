@@ -6,11 +6,14 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
+import { GradientBox } from './GradientBox';
+import { GRADIENTS, SHADOWS } from '../theme/colors';
 
 interface ButtonBigProps {
   title: string;
   onPress: () => void;
   backgroundColor?: string;
+  gradientColors?: readonly [string, string];
   textColor?: string;
   icon?: React.ReactNode;
   style?: ViewStyle;
@@ -19,44 +22,54 @@ interface ButtonBigProps {
 export const ButtonBig = ({
   title,
   onPress,
-  backgroundColor = '#16A34A',
+  backgroundColor,
+  gradientColors,
   textColor = '#FFFFFF',
   icon,
   style,
 }: ButtonBigProps) => {
+  const resolvedGradient: readonly [string, string] = gradientColors
+    ? gradientColors
+    : backgroundColor
+      ? [backgroundColor, backgroundColor]
+      : GRADIENTS.ctaMint;
+
   return (
     <TouchableOpacity
-      style={[
-        styles.button,
-        {
-          backgroundColor,
-        },
-        style,
-      ]}
+      style={[styles.wrapper, style]}
       onPress={onPress}
-      activeOpacity={0.85}
+      activeOpacity={0.86}
       accessibilityRole="button"
       accessibilityLabel={title}>
-      <View style={styles.content}>
-        {icon}
-        <Text style={[styles.text, { color: textColor }]}>{title}</Text>
-      </View>
+      <GradientBox
+        colors={resolvedGradient}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0.8 }}
+        style={styles.button}>
+        <View style={styles.content}>
+          {icon}
+          <Text style={[styles.text, { color: textColor }]}>{title}</Text>
+        </View>
+      </GradientBox>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
+  wrapper: {
+    width: '100%',
+    borderRadius: 28,
+    ...SHADOWS.cta,
+  },
   button: {
     paddingVertical: 18,
-    paddingHorizontal: 32,
-    borderRadius: 22,
+    paddingHorizontal: 28,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
     minWidth: 220,
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-    borderBottomWidth: 5,
-    borderBottomColor: 'rgba(0, 0, 0, 0.22)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.35)',
   },
   content: {
     flexDirection: 'row',
@@ -65,8 +78,8 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   text: {
-    fontSize: 20,
+    fontSize: 19,
     fontWeight: '800',
-    letterSpacing: -0.3,
+    letterSpacing: -0.2,
   },
 });

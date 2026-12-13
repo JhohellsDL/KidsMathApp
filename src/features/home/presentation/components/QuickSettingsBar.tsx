@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { SlidersHorizontal, Layers, Gauge } from 'lucide-react-native';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 
 interface QuickSettingsBarProps {
   difficultyLabel: string;
@@ -15,55 +16,115 @@ export const QuickSettingsBar = ({
 }: QuickSettingsBarProps) => {
   return (
     <TouchableOpacity
-      style={styles.quickBar}
+      style={styles.card}
       onPress={onPressSettings}
-      activeOpacity={0.7}
+      activeOpacity={0.85}
       accessibilityRole="button"
-      accessibilityLabel={`Configuración rápida. Dificultad: ${difficultyLabel}. Ejercicios: ${exerciseCount}. Toca para cambiar.`}>
-      <View style={styles.quickItem}>
-        <Text style={styles.quickLabel}>Dificultad:</Text>
-        <Text style={styles.quickValue}>{difficultyLabel}</Text>
+      accessibilityLabel={`Configuración de ronda. Nivel: ${difficultyLabel}. Ejercicios: ${exerciseCount}. Toca para cambiar.`}>
+      <View style={styles.leftColumn}>
+        <View style={styles.itemRow}>
+          <View style={[styles.miniIcon, styles.levelIconBg]}>
+            <Gauge size={14} color={COLORS.primary} strokeWidth={2.5} />
+          </View>
+          <View style={styles.itemText}>
+            <Text style={styles.label}>Nivel</Text>
+            <Text style={styles.value} numberOfLines={1}>
+              {difficultyLabel}
+            </Text>
+          </View>
+        </View>
+
+        <View style={styles.divider} />
+
+        <View style={styles.itemRow}>
+          <View style={[styles.miniIcon, styles.countIconBg]}>
+            <Layers size={14} color={COLORS.accent} strokeWidth={2.5} />
+          </View>
+          <View style={styles.itemText}>
+            <Text style={styles.label}>Ronda</Text>
+            <Text style={styles.value}>{exerciseCount} retos</Text>
+          </View>
+        </View>
       </View>
 
-      <View style={styles.quickDivider} />
-
-      <View style={styles.quickItem}>
-        <Text style={styles.quickLabel}>Ejercicios:</Text>
-        <Text style={styles.quickValue}>{exerciseCount}</Text>
+      <View style={styles.editPill}>
+        <SlidersHorizontal size={14} color={COLORS.primary} strokeWidth={2.5} />
+        <Text style={styles.editText}>Ajustar</Text>
       </View>
     </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
-  quickBar: {
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: COLORS.card,
-    borderRadius: 16,
-    padding: 12,
+    borderRadius: 24,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    marginBottom: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
-    marginBottom: 20,
+    ...SHADOWS.floating,
   },
-  quickItem: {
+  leftColumn: {
     flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
+    marginRight: 10,
   },
-  quickDivider: {
+  itemRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  miniIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  levelIconBg: {
+    backgroundColor: COLORS.primaryLight,
+  },
+  countIconBg: {
+    backgroundColor: COLORS.accentLight,
+  },
+  itemText: {
+    flex: 1,
+  },
+  label: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: COLORS.textMuted,
+  },
+  value: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: COLORS.text,
+  },
+  divider: {
     width: 1,
     height: 28,
     backgroundColor: COLORS.border,
+    marginHorizontal: 10,
   },
-  quickLabel: {
-    fontSize: 11,
-    color: COLORS.textMuted,
-    fontWeight: '600',
-    marginBottom: 2,
+  editPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: COLORS.primaryLight,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: 14,
   },
-  quickValue: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.text,
+  editText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: COLORS.primary,
   },
 });

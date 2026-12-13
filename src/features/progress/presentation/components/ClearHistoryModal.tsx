@@ -8,7 +8,8 @@ import {
   Pressable,
 } from 'react-native';
 import { Trash2, ShieldCheck } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { GradientBox } from '../../../../ui/components/GradientBox';
+import { COLORS, GRADIENTS, SHADOWS } from '../../../../ui/theme/colors';
 
 interface ClearHistoryModalProps {
   visible: boolean;
@@ -29,36 +30,46 @@ export const ClearHistoryModal = ({
       statusBarTranslucent={true}
       onRequestClose={onCancel}>
       <Pressable style={styles.overlay} onPress={onCancel}>
-        <View style={styles.modal} onStartShouldSetResponder={() => true}>
-          <View style={styles.iconCircle}>
-            <Trash2 size={30} color={COLORS.danger} strokeWidth={2.2} />
-          </View>
+        <View style={styles.modalWrapper} onStartShouldSetResponder={() => true}>
+          <GradientBox
+            colors={['#FB7185', '#EF4444']}
+            style={styles.floatingMedallion}>
+            <Trash2 size={28} color={COLORS.card} strokeWidth={2.3} />
+          </GradientBox>
 
-          <Text style={styles.title}>¿Borrar historial?</Text>
-          <Text style={styles.message}>
-            Se reiniciarán tus estadísticas y sesiones registradas en este
-            dispositivo.
-          </Text>
+          <View style={styles.modal}>
+            <Text style={styles.title}>¿Borrar historial?</Text>
+            <Text style={styles.message}>
+              Se reiniciarán tus estadísticas y sesiones registradas en este
+              dispositivo.
+            </Text>
 
-          <View style={styles.buttonStack}>
-            <TouchableOpacity
-              style={[styles.button, styles.cancelButton]}
-              onPress={onCancel}
-              activeOpacity={0.85}
-              accessibilityRole="button"
-              accessibilityLabel="Conservar datos">
-              <ShieldCheck size={18} color={COLORS.card} strokeWidth={2.4} />
-              <Text style={styles.cancelText}>No, conservar datos</Text>
-            </TouchableOpacity>
+            <View style={styles.buttonStack}>
+              <TouchableOpacity
+                style={styles.cancelWrapper}
+                onPress={onCancel}
+                activeOpacity={0.88}
+                accessibilityRole="button"
+                accessibilityLabel="Conservar datos">
+                <GradientBox
+                  colors={GRADIENTS.ctaPrimary}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 0 }}
+                  style={styles.button}>
+                  <ShieldCheck size={18} color={COLORS.card} strokeWidth={2.4} />
+                  <Text style={styles.cancelText}>No, conservar datos</Text>
+                </GradientBox>
+              </TouchableOpacity>
 
-            <TouchableOpacity
-              style={[styles.button, styles.deleteButton]}
-              onPress={onConfirm}
-              activeOpacity={0.85}
-              accessibilityRole="button"
-              accessibilityLabel="Confirmar borrar todo">
-              <Text style={styles.deleteText}>Sí, borrar todo</Text>
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.button, styles.deleteButton]}
+                onPress={onConfirm}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel="Confirmar borrar todo">
+                <Text style={styles.deleteText}>Sí, borrar todo</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
       </Pressable>
@@ -69,37 +80,43 @@ export const ClearHistoryModal = ({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(15, 23, 42, 0.55)',
+    backgroundColor: 'rgba(30, 27, 75, 0.65)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
   },
-  modal: {
-    backgroundColor: COLORS.card,
-    borderRadius: 24,
-    padding: 24,
+  modalWrapper: {
     width: '100%',
     maxWidth: 340,
     alignItems: 'center',
-    borderWidth: 2,
-    borderColor: COLORS.border,
-    borderBottomWidth: 5,
-    borderBottomColor: COLORS.borderDark,
+    paddingTop: 32,
   },
-  iconCircle: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
-    backgroundColor: COLORS.dangerLight,
+  floatingMedallion: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 14,
-    borderWidth: 2,
-    borderColor: COLORS.dangerBorder,
+    borderWidth: 4,
+    borderColor: COLORS.card,
+    position: 'absolute',
+    top: 0,
+    zIndex: 2,
+    ...SHADOWS.floating,
+  },
+  modal: {
+    backgroundColor: COLORS.card,
+    borderRadius: 28,
+    paddingHorizontal: 22,
+    paddingTop: 44,
+    paddingBottom: 22,
+    width: '100%',
+    alignItems: 'center',
+    ...SHADOWS.floating,
   },
   title: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '900',
     color: COLORS.text,
     marginBottom: 8,
     textAlign: 'center',
@@ -116,21 +133,19 @@ const styles = StyleSheet.create({
     width: '100%',
     gap: 10,
   },
+  cancelWrapper: {
+    width: '100%',
+    borderRadius: 22,
+    ...SHADOWS.card,
+  },
   button: {
     width: '100%',
     flexDirection: 'row',
     gap: 8,
-    paddingVertical: 14,
-    borderRadius: 16,
+    paddingVertical: 15,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  cancelButton: {
-    backgroundColor: COLORS.primary,
-    borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.primaryDark,
   },
   cancelText: {
     color: COLORS.card,
@@ -139,10 +154,6 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     backgroundColor: COLORS.dangerLight,
-    borderWidth: 2,
-    borderColor: COLORS.dangerBorder,
-    borderBottomWidth: 3,
-    borderBottomColor: '#FCA5A5',
   },
   deleteText: {
     color: COLORS.danger,

@@ -8,7 +8,6 @@ import {
 } from 'lucide-react-native';
 import { ExerciseCategory } from '../../../domain/models/Exercise';
 import { DifficultyLevel } from '../../../domain/models/Progress';
-import { COLORS } from '../../../ui/theme/colors';
 import type { CategoryItem } from './components/CategoryCard';
 
 export interface CategoryConfig extends CategoryItem {
@@ -56,7 +55,7 @@ export const DIFFICULTY_CONFIG: Record<DifficultyLevel, DifficultyConfig> = {
   },
   expert: {
     shortLabel: '3 Cifras',
-    label: '3 Cifras / Columna (100-999)',
+    label: '3 Cifras (100-999)',
     description: '3 Cifras / Modo Vertical (100 a 999)',
     minNumber: 100,
     maxNumber: 999,
@@ -67,50 +66,56 @@ export const CATEGORIES: CategoryConfig[] = [
   {
     id: 'suma',
     title: 'Sumas',
-    subtitle: 'Aprende a sumar números',
-    badge: '1 + 2 = 3',
+    subtitle: 'Suma números jugando',
+    badge: '1 + 2',
     icon: Plus,
-    color: COLORS.primary,
+    color: '#38BDF8',
+    gradient: ['#60A5FA', '#2563EB'],
   },
   {
     id: 'resta',
     title: 'Restas',
-    subtitle: 'Practica restas sin negativos',
-    badge: '5 − 2 = 3',
+    subtitle: 'Restas sin negativos',
+    badge: '5 − 2',
     icon: Minus,
-    color: '#E11D48',
+    color: '#F43F5E',
+    gradient: ['#FB7185', '#E11D48'],
   },
   {
     id: 'comparacion',
-    title: 'Mayor, menor o igual',
-    subtitle: 'Compara números con >, < o =',
+    title: 'Comparar',
+    subtitle: 'Mayor, menor o igual',
     badge: '7 > 4',
     icon: Scale,
-    color: '#7C3AED',
+    color: '#8B5CF6',
+    gradient: ['#A78BFA', '#7C3AED'],
   },
   {
     id: 'anterior_posterior',
-    title: 'Anterior y posterior',
-    subtitle: 'Encuentra el número antes o después',
-    badge: '__ , 7 , __',
+    title: 'Antes y después',
+    subtitle: 'Número vecino',
+    badge: '_, 7, _',
     icon: ArrowLeftRight,
-    color: '#059669',
+    color: '#10B981',
+    gradient: ['#34D399', '#059669'],
   },
   {
     id: 'suma_incompleta',
-    title: 'Sumas incompletas',
-    subtitle: 'Encuentra el sumando que falta',
-    badge: '3 + __ = 8',
+    title: 'Sumas puzzle',
+    subtitle: 'Encuentra el que falta',
+    badge: '3 + _',
     icon: Puzzle,
-    color: COLORS.warning,
+    color: '#F59E0B',
+    gradient: ['#FBBF24', '#EA580C'],
   },
   {
     id: 'resta_incompleta',
-    title: 'Restas incompletas',
-    subtitle: 'Completa el número que falta',
-    badge: '9 − __ = 4',
+    title: 'Restas puzzle',
+    subtitle: 'Completa la resta',
+    badge: '9 − _',
     icon: Search,
-    color: '#4F46E5',
+    color: '#6366F1',
+    gradient: ['#818CF8', '#4F46E5'],
   },
 ];
 

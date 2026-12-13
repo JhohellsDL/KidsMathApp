@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { CheckCircle2, ClipboardList, Target } from 'lucide-react-native';
-import { COLORS } from '../../../../ui/theme/colors';
+import { COLORS, SHADOWS } from '../../../../ui/theme/colors';
 
 interface StatsOverviewProps {
   correctAnswers: number;
@@ -16,35 +16,26 @@ export const StatsOverview = ({
 }: StatsOverviewProps) => {
   return (
     <View style={styles.container}>
-      <View style={[styles.box, styles.boxCorrect]}>
-        <CheckCircle2
-          size={24}
-          color={COLORS.success}
-          strokeWidth={2.4}
-          style={styles.icon}
-        />
+      <View style={styles.box}>
+        <View style={[styles.iconCircle, styles.correctBg]}>
+          <CheckCircle2 size={20} color={COLORS.success} strokeWidth={2.5} />
+        </View>
         <Text style={styles.value}>{correctAnswers}</Text>
         <Text style={styles.label}>Correctas</Text>
       </View>
 
-      <View style={[styles.box, styles.boxTotal]}>
-        <ClipboardList
-          size={24}
-          color={COLORS.primary}
-          strokeWidth={2.4}
-          style={styles.icon}
-        />
+      <View style={styles.box}>
+        <View style={[styles.iconCircle, styles.totalBg]}>
+          <ClipboardList size={20} color={COLORS.primary} strokeWidth={2.5} />
+        </View>
         <Text style={styles.value}>{totalExercises}</Text>
         <Text style={styles.label}>Total</Text>
       </View>
 
-      <View style={[styles.box, styles.boxPercent]}>
-        <Target
-          size={24}
-          color={COLORS.warning}
-          strokeWidth={2.4}
-          style={styles.icon}
-        />
+      <View style={styles.box}>
+        <View style={[styles.iconCircle, styles.percentBg]}>
+          <Target size={20} color={COLORS.warning} strokeWidth={2.5} />
+        </View>
         <Text style={styles.value}>{percentage}%</Text>
         <Text style={styles.label}>Precisión</Text>
       </View>
@@ -57,41 +48,40 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '100%',
-    marginBottom: 20,
+    marginBottom: 16,
     gap: 10,
   },
   box: {
     backgroundColor: COLORS.card,
-    padding: 16,
-    borderRadius: 20,
+    paddingVertical: 16,
+    paddingHorizontal: 10,
+    borderRadius: 24,
     alignItems: 'center',
     flex: 1,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: COLORS.border,
-    borderBottomWidth: 4,
-    borderBottomColor: COLORS.borderDark,
+    ...SHADOWS.card,
   },
-  boxCorrect: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#BBF7D0',
-    borderBottomColor: COLORS.successBorder,
+  iconCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
   },
-  boxTotal: {
-    backgroundColor: COLORS.background,
-    borderColor: COLORS.border,
-    borderBottomColor: COLORS.borderDark,
+  correctBg: {
+    backgroundColor: COLORS.successLight,
   },
-  boxPercent: {
-    backgroundColor: '#FFFBEB',
-    borderColor: COLORS.warningBorder,
-    borderBottomColor: '#FCD34D',
+  totalBg: {
+    backgroundColor: COLORS.primaryLight,
   },
-  icon: {
-    marginBottom: 6,
+  percentBg: {
+    backgroundColor: COLORS.warningLight,
   },
   value: {
     fontSize: 22,
-    fontWeight: '800',
+    fontWeight: '900',
     color: COLORS.text,
   },
   label: {
