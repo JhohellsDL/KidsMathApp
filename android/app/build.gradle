@@ -121,6 +121,13 @@ android {
         debug {
             signingConfig signingConfigs.debug
         }
+        staging {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+            applicationIdSuffix ".staging"
+            manifestPlaceholders = [usesCleartextTraffic: "false"]
+        }
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
